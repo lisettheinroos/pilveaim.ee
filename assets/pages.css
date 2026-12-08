@@ -28,9 +28,10 @@
 
 /* Pilv (ainult kaunistus) ja pilv fotoga */
 .pg-cloud{position:absolute;z-index:0;right:-4%;top:50%;width:min(600px,62vw);height:auto;transform:translateY(-50%);fill:#FCEFF2;fill-opacity:.8;stroke:#59263B;stroke-opacity:.2;stroke-width:.3;stroke-linejoin:round;pointer-events:none;filter:drop-shadow(0 30px 40px rgba(89,38,59,.1))}
-.pg-cloud path{animation:pg-drift 20s ease-in-out infinite alternate}
+.pg-cloud-s,.pg-cloud path{animation:pg-drift 20s ease-in-out infinite alternate}
 .pg-art{position:relative;display:grid;place-items:center;aspect-ratio:62/40}
-.pg-art .pg-cloud{position:static;grid-area:1/1;width:112%;max-width:none;transform:none}
+.pg-art .pg-cloud{position:static;grid-area:1/1;width:124%;max-width:none;transform:none;fill:#fff;fill-opacity:.93;stroke-opacity:.3;stroke-width:.35;filter:drop-shadow(0 28px 36px rgba(89,38,59,.22))}
+.pg-cloud-s{position:absolute;z-index:2;right:-6%;bottom:-4%;width:34%;height:auto;fill:#fff;fill-opacity:.95;stroke:#59263B;stroke-opacity:.3;stroke-width:.4;stroke-linejoin:round;filter:drop-shadow(0 14px 20px rgba(89,38,59,.2));animation:pg-drift 14s ease-in-out infinite alternate-reverse;pointer-events:none}
 .pg-photo{grid-area:1/1;position:relative;z-index:1;width:min(54%,250px);height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 22%;border-radius:50%;border:7px solid #fff;box-shadow:0 24px 56px -12px rgba(89,38,59,.4);animation:pg-rise .9s .25s cubic-bezier(.2,.7,.2,1) both}
 
 /* Teekonna loend (nagu esilehel): suur number, tase, pealkiri, kirjeldus ja teemalingid */
@@ -86,7 +87,7 @@ main.solo.pg-prose{max-width:680px;margin:0 auto;padding:8px 24px 8px;display:bl
 }
 @media (max-width:560px){.pg-prose{padding:8px 16px}.pg-prose p{font-size:17px}}
 @media (prefers-reduced-motion:reduce){
-  .pg-tag,.pg-hero h1,.pg-hero .lead,.pg-lead,.pg-note,.pg-hero .howto,.pg-hero .safe,.pg-photo,.pg-kw::after,.pg-cloud path{animation:none!important}
+  .pg-tag,.pg-hero h1,.pg-hero .lead,.pg-lead,.pg-note,.pg-hero .howto,.pg-hero .safe,.pg-photo,.pg-kw::after,.pg-cloud path,.pg-cloud-s{animation:none!important}
   .pg-row,.pg-go,.pg-n{transition:none}
 }
 

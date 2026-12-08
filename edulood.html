@@ -50,20 +50,6 @@
   --font:"DM Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
   color-scheme:light;
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --ink:#F7E7EA; --muted:#C9A9B5; --bg:#1E1418; --surface:#261A20; --soft:#2E2028; --line:#3D2A33;
-    --accent:#F2B9CB; --on-accent:#2E1A24;
-    --ok:#7FD1B3; --ok-bg:#1D3A31; --warn:#F2C46B; --warn-bg:#3A3020; --info:#F2B9CB; --info-bg:#3D2A33;
-    color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --ink:#F7E7EA; --muted:#C9A9B5; --bg:#1E1418; --surface:#261A20; --soft:#2E2028; --line:#3D2A33;
-  --accent:#F2B9CB; --on-accent:#2E1A24;
-  --ok:#7FD1B3; --ok-bg:#1D3A31; --warn:#F2C46B; --warn-bg:#3A3020; --info:#F2B9CB; --info-bg:#3D2A33;
-  color-scheme:dark;
-}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55}
@@ -142,10 +128,6 @@ a{color:var(--accent)}
 .ba .now{background:var(--now-bg);color:var(--now-ink);font-weight:500;border-top:1px solid var(--line)}
 .ba .now .lbl{background:var(--ok);color:#fff}
 .ba .now::before{content:"";background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 2v8M2.5 6.5 6 10l3.5-3.5' fill='none' stroke='%23676180' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat;position:absolute;top:-11px;right:14px;width:20px;height:20px;border-radius:50%;border:1px solid var(--line)}
-:root[data-theme="dark"] .ba{--was-bg:#1D2A40;--was-ink:#AED1F0;--now-ink:#9FE0C6}
-:root[data-theme="dark"] .ba .was .lbl{background:#3F4B61}
-:root[data-theme="dark"] .ba .now .lbl{color:#10261F}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ba{--was-bg:#1D2A40;--was-ink:#AED1F0;--now-ink:#9FE0C6}:root:not([data-theme="light"]) .ba .was .lbl{background:#3F4B61}:root:not([data-theme="light"]) .ba .now .lbl{color:#10261F}}
 details.more{border-top:1px solid var(--line);padding-top:8px}
 details.more summary{cursor:pointer;color:var(--accent);font-weight:500;font-size:14px;list-style:none;display:inline-flex;align-items:center;gap:6px;padding:2px 0}
 details.more summary::-webkit-details-marker{display:none}
