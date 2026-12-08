@@ -210,7 +210,7 @@ var Q=[
   ['Olen ise loonud AI-agendi või töövoo, mis teeb ülesande minu eest ära.',3]]}
 ];
 
-var B=[0.75,1.5,2.25]; /* taseme piirid = skaala tsoonide piirid, nii et nõel ja tekst ei lähe lahku */
+var B=[0.5,1.5,2.5]; /* taseme piirid: kui keskmine on lähemal kõrgemale tasemele, saab kõrgema taseme */
 var L=[
  {n:'Baastase',s:1,
   d:'Oled AI-ga alles tutvumas või kasutad seda aeg-ajalt lihtsate asjade jaoks. Järgmine samm on harjuda kontrollima, mida tööriista sisestad ja mida vastusest kasutad.',
@@ -286,7 +286,7 @@ form.addEventListener('submit',function(e){
   $('bm-desc').textContent=L0.d;
   /* segu: kui vastused jäävad kahe taseme vahele, näita mõlema osakaalu */
   var C=[0,1,2,3],mix=$('bm-mix');mix.hidden=true;
-  var lvVals=vals.filter(function(v,i){return Q[i].lvl!==false}),same=Math.max.apply(null,lvVals)===Math.min.apply(null,lvVals);
+  var skv=vals.filter(function(v,i){return i>0&&Q[i].lvl!==false}),same=Math.max.apply(null,skv)===Math.min.apply(null,skv);
   if(!gate&&!same&&avg>C[0]&&avg<C[3]){
     var i=0;while(avg>=C[i+1])i++;
     var hi=Math.round((avg-C[i])/1*10)*10,lo=100-hi;
@@ -323,7 +323,9 @@ form.addEventListener('submit',function(e){
   [].forEach.call($('bm-scale').children,function(sp,k){sp.classList.toggle('on',k===lv)});
   res.hidden=false;
   /* nõel: tsoon vastab alati tasemele; kui samm 1 tuleb kontrolli tõttu, on nõel baastaseme keskel */
-  var pos=gate?0.375:Math.min(avg,3);
+  /* keskmine teisendatakse näidikule nii, et taseme piirid 0,5 / 1,5 / 2,5 langevad tsoonide piiridele 0,75 / 1,5 / 2,25 */
+  var P=[[0,0],[0.5,0.75],[1.5,1.5],[2.5,2.25],[3,3]],m=Math.min(avg,3),pos=0.375;
+  if(!gate){for(var z=0;z<4;z++){if(m<=P[z+1][0]){pos=P[z][1]+(m-P[z][0])/(P[z+1][0]-P[z][0])*(P[z+1][1]-P[z][1]);break}}}
   var needle=$('bm-needle');needle.style.transform='rotate(-90deg)';
   requestAnimationFrame(function(){requestAnimationFrame(function(){needle.style.transform='rotate('+(-90+pos/3*180)+'deg)'})});
   res.focus({preventScroll:true});res.scrollIntoView({behavior:'smooth',block:'start'});
