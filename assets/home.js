@@ -8,7 +8,9 @@
     {q:'Kirjuta sellest rahulik ja konkreetne kiri [kellele]. Probleem on [kirjelda]. Soovin, et [mida soovid]. Pikkus kuni 120 sõna.',
      a:'Siin on rahulik mustand. Alguses ütlen, mis juhtus. Siis tuleb sinu soov ja lõpus selge küsimus järgmise sammu kohta. Kas teen ka lühema variandi?'},
     {q:'Seleta mulle see ülesanne nii, et saaksin seda 10-aastasele selgitada. Ära ütle vastust ette, anna suunavad küsimused.',
-     a:'Alustame küsimusega: mida ülesanne sinu sõnul küsib? Siis vaatame, mis on juba teada. Vastust ma ette ei ütle, aga annan igal sammul vihje.'}
+     a:'Alustame küsimusega: mida ülesanne sinu sõnul küsib? Siis vaatame, mis on juba teada. Vastust ma ette ei ütle, aga annan igal sammul vihje.'},
+    {q:'Tee sellest koosoleku märkmest kokkuvõte: otsused, kes mida teeb ja tähtajad. Kuni 120 sõna. Kui tähtaeg puudub, märgi see küsimärgiga.',
+     a:'Siin on kokkuvõte kolme osana: otsused, tegijad ja tähtajad. Kaks tähtaega märkmetes puudusid, märkisin need küsimärgiga, et saaksid osalejatelt üle küsida.'}
   ];
   var tabs=[].slice.call(chat.querySelectorAll('[role=tab]'));
   var q=chat.querySelector('[data-k=q]'),a=chat.querySelector('[data-k=a]'),ai=a.parentNode;

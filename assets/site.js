@@ -123,7 +123,7 @@ document.querySelectorAll('.copy').forEach(function(btn){
 (function(){
   if(!('IntersectionObserver' in window))return;
   if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var els=[].slice.call(document.querySelectorAll('.hm-card,.hm-rule,.hm-about-in,.ix-card,.wm-story,.guide main > section'));
+  var els=[].slice.call(document.querySelectorAll('.hm-rule,.hm-about-in,.ix-card,.wm-story,.guide main > section'));
   var vh=window.innerHeight||800;
   els=els.filter(function(e){return e.getBoundingClientRect().top>vh*0.92;});
   els.forEach(function(e){e.classList.add('rv');});
