@@ -93,7 +93,7 @@ if(M[h]&&M[h].charAt(0)!=='#')location.replace(M[h]);})();
 <header class="site-head"><div class="sh-in">
   <a class="sh-logo" href="./" aria-label="PilveAIm, esilehele"><img src="assets/pilveaim-logo.svg?v=2" alt="PilveAIm" width="113" height="40"></a>
   <div class="sh-nav" role="navigation" aria-label="Põhimenüü">
-    <a href="juhend/">Juhend</a><a href="tase/">AI tase</a><a href="edulood.html">AI-ideed</a><a href="hakid.html">AI-häkid</a><a href="minust/">Minust</a>
+    <a href="juhend/">Juhend</a><a href="kiirkontroll/">AI tase</a><a href="edulood.html">AI-ideed</a><a href="hakid.html">AI-häkid</a><a href="minust/">Minust</a>
   </div>
 </div></header>
 <section class="hm-hero">
@@ -112,41 +112,12 @@ if(M[h]&&M[h].charAt(0)!=='#')location.replace(M[h]);})();
   <section class="hm-paths" aria-labelledby="teekonnad">
     <h2 id="teekonnad" class="hm-h">Millest alustame?</h2>
     <div class="hm-grid">
-      <article class="hm-card hm-main"><h3>AI on minu jaoks uus</h3><p>Mis on AI, mida sellega teha saab ja kuidas turvaliselt alustada?</p><ul class="hm-pts"><li>AI põhimõisted</li><li>esimesed sammud</li><li>turvaline kasutamine</li><li>esimene praktiline prompt</li></ul><a class="btn btn-light" href="juhend/pohitoed/">Alusta siit →</a></article>
-      <article class="hm-card"><h3>Kasutan AI-d, aga tahan osata rohkem</h3><p>Õpi paremini küsima, projekte kasutama ja AI vastuseid kriitiliselt hindama.</p><ul class="hm-pts"><li>paremad promptid</li><li>projektid ja vestlused</li><li>dokumendid ja tabelid</li><li>tulemuste kontrollimine</li></ul><a class="btn" href="juhend/igapaev/">Vaata praktilisi nõuandeid →</a></article>
-      <article class="hm-card"><h3>Tahan vähem käsitsi tööd teha</h3><p>Uuri, milliseid igapäevaseid ülesandeid saab AI abil lihtsustada või automatiseerida.</p><ul class="hm-pts"><li>korduvate ülesannete leidmine</li><li>skillid</li><li>ajastatud ülesanded</li><li>AI-agendid ja Cowork</li></ul><a class="btn" href="juhend/automatiseeri/">Vaata, kuidas →</a></article>
+      <article class="hm-card hm-main"><p class="hm-lvl">Baastase</p><h3>AI on minu jaoks uus</h3><p>Mis on AI, mida sellega teha saab ja kuidas turvaliselt alustada?</p><ul class="hm-pts"><li>AI põhimõisted</li><li>esimesed sammud</li><li>turvaline kasutamine</li><li>esimene praktiline prompt</li></ul><a class="btn btn-light" href="juhend/pohitoed/">Alusta siit →</a></article>
+      <article class="hm-card"><p class="hm-lvl">Kasutaja</p><h3>Kasutan AI-d, aga tahan osata rohkem</h3><p>Õpi paremini küsima, projekte kasutama ja AI vastuseid kriitiliselt hindama.</p><ul class="hm-pts"><li>paremad promptid</li><li>projektid ja vestlused</li><li>dokumendid ja tabelid</li><li>tulemuste kontrollimine</li></ul><a class="btn" href="juhend/igapaev/">Vaata praktilisi nõuandeid →</a></article>
+      <article class="hm-card"><p class="hm-lvl">Edasijõudnu ja ekspert</p><h3>Tahan vähem käsitsi tööd teha</h3><p>Uuri, milliseid igapäevaseid ülesandeid saab AI abil lihtsustada või automatiseerida.</p><ul class="hm-pts"><li>korduvate ülesannete leidmine</li><li>skillid</li><li>ajastatud ülesanded</li><li>AI-agendid ja Cowork</li></ul><a class="btn" href="juhend/automatiseeri/">Vaata, kuidas →</a></article>
     </div>
     <p class="hm-toc"><a href="juhend/">Vaata kogu sisukorda →</a></p>
-  </section>
-
-  <section class="hm-quiz" aria-labelledby="quiz-h">
-    <details class="qz">
-      <summary><span class="qz-t" id="quiz-h">Milline AI-kasutaja sa oled?</span><span class="qz-s">4 lühikest küsimust, 1 minut. Pole kohustuslik ega salvesta midagi.</span></summary>
-      <form class="qz-form" novalidate>
-        <fieldset><legend>1. Kui sageli sa AI-d kasutad?</legend>
-          <label><input type="radio" name="q1" value="a"> Pole veel proovinud või kasutan väga harva</label>
-          <label><input type="radio" name="q1" value="b"> Mõned korrad nädalas, peamiselt küsimusteks</label>
-          <label><input type="radio" name="q1" value="c"> Peaaegu iga päev, ka tööülesannete jaoks</label>
-        </fieldset>
-        <fieldset><legend>2. Kuidas sa AI-le ülesandeid kirjeldad?</legend>
-          <label><input type="radio" name="q2" value="a"> Ei tea veel päriselt, mida ja kuidas küsida</label>
-          <label><input type="radio" name="q2" value="b"> Kirjutan lühikese küsimuse ja täpsustan vajadusel hiljem</label>
-          <label><input type="radio" name="q2" value="c"> Annan konteksti, näite ja kirjeldan, millist tulemust ootan</label>
-        </fieldset>
-        <fieldset><legend>3. Kas sul on AI-ga tehtud asju, mida kasutad korduvalt (projekt, mall, skill)?</legend>
-          <label><input type="radio" name="q3" value="a"> Mis need on?</label>
-          <label><input type="radio" name="q3" value="b"> Olen proovinud, aga mitte järjepidevalt</label>
-          <label><input type="radio" name="q3" value="c"> Jah, kasutan neid regulaarselt</label>
-        </fieldset>
-        <fieldset><legend>4. Mis sind praegu kõige rohkem huvitab?</legend>
-          <label><input type="radio" name="q4" value="a"> Aru saada, mis AI on ja kas seda on turvaline kasutada</label>
-          <label><input type="radio" name="q4" value="b"> Saada paremaid vastuseid ja töötada tõhusamalt</label>
-          <label><input type="radio" name="q4" value="c"> Vähendada korduvat käsitööd ja automatiseerida</label>
-        </fieldset>
-        <p><button type="submit" class="btn"><b>Näita soovitust</b></button></p>
-        <div class="qz-out" role="status" aria-live="polite" tabindex="-1"></div>
-      </form>
-    </details>
+    <p class="hm-baro"><span>Ei tea, kust alustada?</span> <a href="kiirkontroll/">Tee AI-kiirkontroll →</a></p>
   </section>
 
   <p class="hm-rule"><span>AI teeb mustandi, sina kontrollid ja otsustad.</span> <a href="juhend/pohitoed/#andmed">Andmete valgusfoor →</a></p>

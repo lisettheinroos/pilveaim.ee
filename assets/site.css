@@ -874,29 +874,6 @@ main.home{max-width:1100px;gap:56px;padding-top:16px}
  .hm-cloud{width:125%;margin-left:20%;fill:url(#hmg);fill-opacity:1;stroke-opacity:.18}
 }
 
-/* Esilehe enesehindamine */
-.hm-quiz{margin:28px 0 8px}
-.qz{background:#fff;border:1px solid var(--line);border-radius:18px;padding:0}
-.qz>summary{list-style:none;cursor:pointer;display:grid;gap:2px;padding:20px 24px}
-.qz>summary::-webkit-details-marker{display:none}
-.qz>summary::after{content:"+";position:absolute;right:24px;font-size:26px;color:var(--lav)}
-.qz{position:relative}
-.qz[open]>summary::after{content:"\2212"}
-.qz-t{font-family:var(--serif);font-size:clamp(20px,2.4vw,26px);color:var(--violet)}
-.qz-s{color:var(--muted);font-size:15px}
-.qz>summary:focus-visible{outline:3px solid var(--lav);outline-offset:2px;border-radius:18px}
-.qz-form{padding:0 24px 24px;display:grid;gap:16px}
-.qz-form fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
-.qz-form legend{font-weight:700;color:var(--violet);margin-bottom:6px}
-.qz-form label{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;border:1px solid var(--line);border-radius:12px;cursor:pointer;font-size:15.5px}
-.qz-form label:hover{border-color:var(--lav)}
-.qz-form label:has(input:checked){background:#FBEFF2;border-color:var(--lav)}
-.qz-form input[type=radio]{margin-top:4px;accent-color:var(--violet)}
-.qz-form label:has(input:focus-visible){outline:3px solid var(--lav);outline-offset:2px}
-.qz-out{display:none;background:#FBEFF2;border-radius:14px;padding:18px 20px}
-.qz-out.show{display:grid;gap:10px;justify-items:start}
-.qz-out h3{font-size:21px;color:var(--violet)}
-.qz-out:focus{outline:none}
 
 /* Näide algusest lõpuni (6 sammu) */
 .ex6{display:grid;gap:0;margin:0 0 18px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
@@ -911,3 +888,9 @@ main.home{max-width:1100px;gap:56px;padding-top:16px}
 .hm-pts{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .hm-pts li{font-size:13.5px;padding:3px 10px;border-radius:999px;background:#FBEFF2;color:var(--violet)}
 .hm-main .hm-pts li{background:rgba(255,255,255,.14);color:#fff}
+/* AI-kiirkontrolli link avalehel */
+.hm-baro{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.hm-baro span{font-family:var(--hand);font-size:24px;color:var(--lav)}
+.hm-baro a{font-weight:700;color:var(--violet);text-underline-offset:3px}
+.hm-card .hm-lvl{flex:none;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--lav);margin-bottom:-4px}
+.hm-card.hm-main .hm-lvl{color:var(--lilac)}

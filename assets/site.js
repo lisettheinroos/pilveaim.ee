@@ -132,31 +132,3 @@ document.querySelectorAll('.copy').forEach(function(btn){
 })();
 
 
-/* Esilehe enesehindamine: soovitab teekonna, ei salvesta midagi */
-(function(){
-  var f=document.querySelector('.qz-form');if(!f)return;
-  var out=f.querySelector('.qz-out');var B=f.getAttribute('data-base')||'';
-  var R={
-    a:{t:'Alusta põhitõdedest',p:'Sulle sobib rahulik algus: mis AI on, kuidas esimesi samme teha ja mida AI-sse mitte sisestada.',h:'juhend/pohitoed/',l:'Ava AI põhitõed →'},
-    b:{t:'Õpi paremini küsima ja tulemusi kontrollima',p:'Sul on alus olemas. Järgmine samm on paremad promptid, projektid ja vastuste kontroll enne saatmist.',h:'juhend/igapaev/',l:'Ava praktilised nõuanded →'},
-    c:{t:'Proovi automatiseerimist ja skille',p:'Kasutad AI-d juba kindlalt. Nüüd tasub korduvad ülesanded skillideks, ajastatud töödeks ja ühisteks tööriistadeks muuta.',h:'juhend/automatiseeri/',l:'Ava automatiseerimine →'}
-  };
-  f.addEventListener('submit',function(e){
-    e.preventDefault();
-    var n={a:0,b:0,c:0},done=0;
-    ['q1','q2','q3','q4'].forEach(function(q){var c=f.querySelector('input[name="'+q+'"]:checked');if(c){n[c.value]++;done++;}});
-    if(done<4){out.className='qz-out show';out.textContent='Vasta palun kõigile neljale küsimusele, siis näen, kuhu sind suunata.';return;}
-    var k='a';if(n.b>n[k])k='b';if(n.c>n[k])k='c';
-    var r=R[k];
-    out.className='qz-out show';out.textContent='';
-    var h=document.createElement('h3');h.textContent=r.t;
-    var p=document.createElement('p');p.textContent=r.p;
-    var s=document.createElement('p');s.className='small';
-    s.appendChild(document.createTextNode('Kasutad AI-d tööl? Vaata enne '));
-    var a2=document.createElement('a');a2.href=B+'juhend/pohitoed/#andmed';a2.textContent='andmete valgusfoori';
-    s.appendChild(a2);s.appendChild(document.createTextNode('.'));
-    var a=document.createElement('a');a.className='btn';a.href=B+r.h;a.textContent=r.l;
-    out.appendChild(h);out.appendChild(p);out.appendChild(a);out.appendChild(s);
-    out.focus();
-  });
-})();
