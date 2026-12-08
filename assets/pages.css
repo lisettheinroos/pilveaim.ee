@@ -121,3 +121,12 @@ main.solo.pg-prose{max-width:680px;margin:0 auto;padding:8px 24px 8px;display:bl
 @media (prefers-reduced-motion:reduce){
   .pg-cloud path,.pg-cloud-s{animation:pg-soft 40s ease-in-out infinite alternate!important}
 }
+
+/* Minust telefonis: tekst tuleb fotole ja pilvele lähemale */
+@media (max-width:860px){
+  .pg-minust.pg-hero{padding-bottom:10px}
+  .pg-minust.pg-hero::after{height:28px}
+  main.solo.pg-prose{padding-top:0}
+  main.solo.pg-prose p.pg-first{margin-top:0}
+  .pg-minust .pg-cloud-bg{top:52%}
+}
