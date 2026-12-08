@@ -114,3 +114,10 @@ main.solo.pg-prose{max-width:680px;margin:0 auto;padding:8px 24px 8px;display:bl
   .pg-minust .pg-art{width:min(340px,32vw)}
   .pg-minust .pg-cloud-bg{left:calc(50% - 560px)}
 }
+
+/* Pilvede aeglane triivimine töötab ka siis, kui süsteemis on animatsioonid vähendatud:
+   see on kaunistus, väike liikumine (umbes 10 %) ja väga aeglane (40 s). Muud liigutused jäävad välja. */
+@keyframes pg-soft{from{transform:translateX(-6px)}to{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){
+  .pg-cloud path,.pg-cloud-s{animation:pg-soft 40s ease-in-out infinite alternate!important}
+}
