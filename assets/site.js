@@ -91,7 +91,7 @@ document.querySelectorAll('.copy').forEach(function(btn){
   var b=document.querySelector('.totop');if(!b)return;
   function upd(){b.classList.toggle('show',window.scrollY>window.innerHeight*0.8);}
   window.addEventListener('scroll',upd,{passive:true});upd();
-  b.addEventListener('click',function(){window.scrollTo({top:0});var h=document.querySelector('.hero h1');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});}});
+  b.addEventListener('click',function(){window.scrollTo({top:0});var h=document.querySelector('.pg-hero h1,.hero h1');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});}});
 })();
 
 

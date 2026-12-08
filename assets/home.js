@@ -59,7 +59,7 @@
   if(!('IntersectionObserver' in window))return;
   if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   var vh=window.innerHeight||800;
-  var els=[].slice.call(document.querySelectorAll('.hm-rows li')).filter(function(e){return e.getBoundingClientRect().top>vh*0.92;});
+  var els=[].slice.call(document.querySelectorAll('.hm-rows li,.pg-rows li')).filter(function(e){return e.getBoundingClientRect().top>vh*0.92;});
   els.forEach(function(e,i){e.classList.add('rv');e.style.transitionDelay=(i*0.08)+'s';});
   var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{threshold:.1});
   els.forEach(function(e){io.observe(e);});
