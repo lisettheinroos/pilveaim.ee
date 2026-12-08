@@ -171,3 +171,8 @@ main.solo.pg-prose{max-width:680px;margin:0 auto;padding:8px 24px 8px;display:bl
 .pg-prose p.small{font-size:17px;color:#6B5560}
 .pg-cta .btn small{font-size:13px}
 .pg-prose a.btn,.pg-cta a.btn{color:#fff;text-decoration:none}
+/* põhireegel: rohkem õhku */
+.pg-prose .pg-rule{margin:48px 0 44px;padding:38px 24px 40px}
+.pg-prose .pg-rule::before{margin-bottom:16px}
+.pg-prose .pg-rule span{line-height:1.4;max-width:none}
+@media (max-width:560px){.pg-prose .pg-rule{padding:34px 20px 36px}.pg-prose .pg-rule span{font-size:23px}}
