@@ -163,3 +163,11 @@ main.solo.pg-prose{max-width:680px;margin:0 auto;padding:8px 24px 8px;display:bl
   .pg-minust .pg-in.pg-with-photo{grid-template-columns:minmax(0,1fr) auto;gap:14px;padding:0 16px}
   .pg-minust .pg-photo-hero{width:104px;height:104px;border-width:4px}
 }
+
+/* Minust: põhireegel rahulikumaks kaardiks, väiksed lõigud sama suured kui teised */
+.pg-minust ~ main .pg-rule,.pg-prose .pg-rule{margin:40px 0 36px;padding:26px 22px 28px;background:#FBEFF2;border-radius:22px;border:1px solid #EAD3DA}
+.pg-prose .pg-rule::before{font-size:24px;color:#A0506C;margin-bottom:10px}
+.pg-prose .pg-rule span{font-size:clamp(22px,3.4vw,30px);line-height:1.25;max-width:24ch}
+.pg-prose p.small{font-size:17px;color:#6B5560}
+.pg-cta .btn small{font-size:13px}
+.pg-prose a.btn,.pg-cta a.btn{color:#fff;text-decoration:none}
