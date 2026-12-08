@@ -39,3 +39,7 @@
 .sf-notes p{color:#E7B9C6}
 .sf-me{color:#fff}
 .sf-foto{border-color:#F2D3DC;box-shadow:none}
+
+/* Menüü sildid suurtähtedega (sama mis site.css-is) */
+.sh-nav a{text-transform:uppercase;letter-spacing:.08em;font-size:13px;font-weight:700}
+@media (max-width:560px){.sh-nav a{padding:0 9px;font-size:12px;letter-spacing:.06em}}
