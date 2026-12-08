@@ -135,7 +135,7 @@ document.querySelectorAll('.copy').forEach(function(btn){
 /* Esilehe enesehindamine: soovitab teekonna, ei salvesta midagi */
 (function(){
   var f=document.querySelector('.qz-form');if(!f)return;
-  var out=f.querySelector('.qz-out');
+  var out=f.querySelector('.qz-out');var B=f.getAttribute('data-base')||'';
   var R={
     a:{t:'Alusta põhitõdedest',p:'Sulle sobib rahulik algus: mis AI on, kuidas esimesi samme teha ja mida AI-sse mitte sisestada.',h:'juhend/pohitoed/',l:'Ava AI põhitõed →'},
     b:{t:'Õpi paremini küsima ja tulemusi kontrollima',p:'Sul on alus olemas. Järgmine samm on paremad promptid, projektid ja vastuste kontroll enne saatmist.',h:'juhend/igapaev/',l:'Ava praktilised nõuanded →'},
@@ -153,9 +153,9 @@ document.querySelectorAll('.copy').forEach(function(btn){
     var p=document.createElement('p');p.textContent=r.p;
     var s=document.createElement('p');s.className='small';
     s.appendChild(document.createTextNode('Kasutad AI-d tööl? Vaata enne '));
-    var a2=document.createElement('a');a2.href='juhend/pohitoed/#andmed';a2.textContent='andmete valgusfoori';
+    var a2=document.createElement('a');a2.href=B+'juhend/pohitoed/#andmed';a2.textContent='andmete valgusfoori';
     s.appendChild(a2);s.appendChild(document.createTextNode('.'));
-    var a=document.createElement('a');a.className='btn';a.href=r.h;a.textContent=r.l;
+    var a=document.createElement('a');a.className='btn';a.href=B+r.h;a.textContent=r.l;
     out.appendChild(h);out.appendChild(p);out.appendChild(a);out.appendChild(s);
     out.focus();
   });
