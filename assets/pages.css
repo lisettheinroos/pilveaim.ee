@@ -107,3 +107,10 @@ main.solo.pg-prose{max-width:680px;margin:0 auto;padding:8px 24px 8px;display:bl
   .pg-minust .pg-photo{width:150px;border-width:6px}
   .pg-minust.pg-hero{padding-bottom:56px}
 }
+
+/* Minust arvutis: foto tekstile lähemale, mitte ekraani äärde */
+@media (min-width:861px){
+  .pg-minust .pg-in{grid-template-columns:auto auto;justify-content:center;gap:24px 72px;max-width:980px}
+  .pg-minust .pg-art{width:min(340px,32vw)}
+  .pg-minust .pg-cloud-bg{left:calc(50% - 560px)}
+}
