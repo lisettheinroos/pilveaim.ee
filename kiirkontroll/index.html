@@ -103,7 +103,7 @@
     <p class="bm-tag">AI-kiirkontroll</p>
     <h1 id="bm-h" class="bm-h1">Minu AI-tase</h1>
     <p class="bm-lead">Vasta kuuele küsimusele ja leia endale sobiv järgmine samm.</p>
-    <p class="bm-note">Vali igas küsimuses vastus, mis kirjeldab kõige paremini sinu tänast AI kasutust. Mõni asi võib sul juba hästi välja tulla ja mõnda alles katsetad. Sinu vastused jäävad sinu brauserisse.</p>
+    <p class="bm-note">Vali igas küsimuses vastus, mis kirjeldab kõige paremini sinu tänast AI-kasutust. Mõni asi võib sul juba hästi välja tulla ja mõnda alles katsetad. Sinu vastused jäävad sinu brauserisse.</p>
   </section>
 
   <form id="bm-form" novalidate>
@@ -191,13 +191,13 @@ var Q=[
  {k:'Kuidas küsid',t:'Kuidas sa AI-le ülesannet kirjeldad?',o:[
   ['Kirjutan lühikese küsimuse ja kasutan esimest vastust.',0],
   ['Selgitan, mida vajan ja kellele tulemus on mõeldud. Vajadusel palun vastust kohendada.',1],
-  ['Mul on valmis juhis, kus on vajalik taust juba kirjas. Kasutan seda uuesti.',2],
+  ['Annan AI-le näite, millist tulemust ootan.',2],
   ['Proovin sama ülesannet mitmel viisil või eri tööriistadega ja valin sobivaima vastuse.',3]]},
  {k:'Kontroll',t:'Mida teed, et AI-d kasutades andmeid kaitsta ja vastuseid kontrollida?',o:[
   ['Ma pole sellele veel teadlikult tähelepanu pööranud.',0],
   ['Hoian isiku- ja ettevõtte andmed vestlusest väljas ning loen vastuse läbi.',1],
   ['Kontrollin olulisi fakte allikast ja otsustan ise, kas vastust saab kasutada.',2],
-  ['Mõtlen läbi, mis võib valesti minna ja keda see võib mõjutada.',3]],gate:0},
+  ['Lisaks andmete kaitsele ja faktide kontrollile mõtlen läbi, mis võib valesti minna ja keda see mõjutab.',3]],gate:0},
  {k:'Korduvad asjad',t:'Kuidas kasutad AI-d, kui sama ülesanne tuleb uuesti ette?',o:[
   ['Kirjutan iga kord uue palve.',0],
   ['Kopeerin varasema palve ja kasutan seda uuesti.',1],
@@ -213,19 +213,19 @@ var Q=[
 var B=[0.75,1.5,2.25]; /* taseme piirid = skaala tsoonide piirid, nii et nõel ja tekst ei lähe lahku */
 var L=[
  {n:'Baastase',s:1,
-  d:'Kasutad AI-d aeg-ajalt lihtsate ülesannete jaoks. Tead, mida tohib tööriista sisestada, kontrollid olulisi vastuseid ja vastutad tulemuse eest.',
+  d:'Oled AI-ga alles tutvumas või kasutad seda aeg-ajalt lihtsate asjade jaoks. Järgmine samm on harjuda kontrollima, mida tööriista sisestad ja mida vastusest kasutad.',
   t:'Palu AI-l teha mustand kirjast või sõnumist, mille pead nagunii kirjutama. Seejärel loe see üle ja tee oma muudatused.',
   c:[['../juhend/pohitoed/','Alusta siit →','Samm 1: AI on minu jaoks uus']]},
  {n:'Kasutaja',s:2,
-  d:'Kasutad AI-d igapäevatöös, näiteks kirjade ja memode mustandiks, kokkuvõtete tegemiseks või mitmest allikast info koondamiseks. Annad päringule konteksti ja parandad väljundit.',
-  t:'Kirjuta korduv taust ühe korra projekti või püsijuhisesse. Siis ei pea sa seda iga kord uuesti selgitama.',
+  d:'Kasutad AI-d igapäevatöös, näiteks kirjade ja memode mustandiks, kokkuvõtete tegemiseks või mitmest allikast info koondamiseks. Selgitad AI-le oma vajadust ja kohendad vastust.',
+  t:'Kirjuta korduv taust üks kord projekti juhistesse. Siis ei pea sa seda iga kord uuesti selgitama.',
   c:[['../juhend/igapaev/','Jätka siit →','Samm 2: Kasutan AI-d, aga tahan osata rohkem']]},
  {n:'Edasijõudnu',s:3,
-  d:'Kujundad oma tööprotsessi AI abil. Kasutad seda mitmes etapis, valid sobiva tööriista või agendi ning automatiseerid korduvaid samme.',
+  d:'Kasutad AI-d oma töö mitmes etapis. Valid sobiva tööriista või agendi ning automatiseerid korduvaid samme.',
   t:'Vali üks asi, mida teed iga nädal samamoodi. Lase sel osaliselt ise käia, näiteks oma skilli või ajastatud ülesandega.',
   c:[['../juhend/automatiseeri/','Jätka siit →','Samm 3: Tahan vähem käsitsi tööd teha']]},
  {n:'Ekspert',s:3,
-  d:'Lahendad keerukaid probleeme ja lood uusi tööviise. Katsetad lahendusi, hindad nende mõju ja riske ning lood juhendeid ja malle, mida saavad kasutada ka kolleegid.',
+  d:'Lahendad keerukaid probleeme ja lood uusi tööviise. Katsetad lahendusi, hindad nende mõju ja riske ning lood juhendeid ja malle, mida saavad kasutada ka teised.',
   t:'Aita kedagi, kes on alles sammul 1. Õpetades näed kõige paremini, mida su lahendus veel vajab.',
   c:[['../juhend/automatiseeri/','Jätka siit →','Samm 3: Tahan vähem käsitsi tööd teha'],['../hakid.html','Otsi ideid AI-häkkidest →']]}
 ];
@@ -285,10 +285,11 @@ form.addEventListener('submit',function(e){
   $('bm-level').textContent=L0.n;
   $('bm-desc').textContent=L0.d;
   /* segu: kui vastused jäävad kahe taseme vahele, näita mõlema osakaalu */
-  var C=[0.375,1.125,1.875,2.625],mix=$('bm-mix');mix.hidden=true;
-  if(!gate&&avg>C[0]&&avg<C[3]){
+  var C=[0,1,2,3],mix=$('bm-mix');mix.hidden=true;
+  var lvVals=vals.filter(function(v,i){return Q[i].lvl!==false}),same=Math.max.apply(null,lvVals)===Math.min.apply(null,lvVals);
+  if(!gate&&!same&&avg>C[0]&&avg<C[3]){
     var i=0;while(avg>=C[i+1])i++;
-    var hi=Math.round((avg-C[i])/0.75*10)*10,lo=100-hi;
+    var hi=Math.round((avg-C[i])/1*10)*10,lo=100-hi;
     if(hi>0&&lo>0){
       var a1=[L[i+1].n,hi],a2=[L[i].n,lo];if(lv===i){var t=a1;a1=a2;a2=t}
       mix.textContent=a1[1]+'% '+a1[0]+', '+a2[1]+'% '+a2[0];mix.hidden=false;
@@ -317,7 +318,7 @@ form.addEventListener('submit',function(e){
     r.appendChild(d);rows.appendChild(r);
   });
   var weak=Q.filter(function(q,i){return sk_(i)&&vals[i]===mn}).map(function(q){return '„'+q.k+'“'});
-  $('bm-prof-n').textContent=mx>mn?'Kõige rohkem saad kasvada siin: '+weak.join(', ')+'. Sagedus ei mõjuta taset.':'Oled kõigis oskustes ühtlaselt samal tasemel. Sagedus ei mõjuta taset.';
+  $('bm-prof-n').textContent=mx>mn?'Kõige rohkem saad kasvada siin: '+weak.join(', ')+'. Sagedus ei mõjuta taset.':'Oled kõigis oskustes samal tasemel. Sagedus ei mõjuta taset.';
   [].forEach.call($('bm-steps').children,function(li,k){li.classList.toggle('on',k===L0.s-1)});
   [].forEach.call($('bm-scale').children,function(sp,k){sp.classList.toggle('on',k===lv)});
   res.hidden=false;
