@@ -138,3 +138,12 @@ main.solo.pg-prose{max-width:680px;margin:0 auto;padding:8px 24px 8px;display:bl
   main.solo.pg-prose{padding-top:0}
   main.solo.pg-prose p.pg-first{margin-top:0}
 }
+
+/* Minust arvutis: hero ja tekst samas 720 px veerus, servad klapivad */
+@media (min-width:861px){
+  .pg-minust .pg-in{max-width:720px;grid-template-columns:minmax(0,1fr) auto;justify-content:space-between;gap:24px;padding:0 24px}
+  .pg-minust .pg-art{width:280px}
+  .pg-minust h1{font-size:clamp(40px,4.6vw,60px)}
+  main.solo.pg-prose{max-width:720px}
+  .pg-minust .pg-cloud-bg{left:calc(50% - 470px);width:540px}
+}
