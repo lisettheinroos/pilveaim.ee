@@ -100,4 +100,10 @@ main.solo.pg-prose{max-width:680px;margin:0 auto;padding:8px 24px 8px;display:bl
 
 /* Minust: lisaks fotopilvedele liigub üks valge pilv ka pealkirja taga */
 .pg-minust .pg-cloud-bg{left:-2%;right:auto;top:52%;width:min(560px,66vw);fill:#fff;fill-opacity:.85;stroke:none;filter:drop-shadow(0 26px 40px rgba(89,38,59,.1))}
-@media (max-width:860px){.pg-minust .pg-cloud-bg{left:-22%;top:30%;width:104vw}}
+@media (max-width:860px){
+  .pg-minust .pg-art .pg-cloud,.pg-minust .pg-cloud-s{display:none}
+  .pg-minust .pg-cloud-bg{left:-15vw;right:auto;top:44%;width:130vw;max-width:none;opacity:1}
+  .pg-minust .pg-art{aspect-ratio:auto;margin:10px 0 0;max-width:none;justify-items:center}
+  .pg-minust .pg-photo{width:150px;border-width:6px}
+  .pg-minust.pg-hero{padding-bottom:56px}
+}
