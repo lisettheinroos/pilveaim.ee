@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=DM+Sans:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261124o">
+<link rel="stylesheet" href="assets/site.css?v=20261208a">
 <script>
 (function(){var h=location.hash.slice(1);if(!h)return;
 var M={alusta:'juhend/pohitoed/#alusta',lingid:'juhend/pohitoed/#lingid',andmed:'juhend/pohitoed/#andmed',minuclaude:'seadistamine/',vordlus:'seadistamine/vordlus/',
@@ -119,6 +119,36 @@ if(M[h]&&M[h].charAt(0)!=='#')location.replace(M[h]);})();
     <p class="hm-toc"><a href="juhend/">Vaata kogu sisukorda →</a></p>
   </section>
 
+  <section class="hm-quiz" aria-labelledby="quiz-h">
+    <details class="qz">
+      <summary><span class="qz-t" id="quiz-h">Milline AI-kasutaja sa oled?</span><span class="qz-s">4 lühikest küsimust, 1 minut. Pole kohustuslik ega salvesta midagi.</span></summary>
+      <form class="qz-form" novalidate>
+        <fieldset><legend>1. Kui sageli sa AI-d kasutad?</legend>
+          <label><input type="radio" name="q1" value="a"> Pole veel proovinud või kasutan väga harva</label>
+          <label><input type="radio" name="q1" value="b"> Mõned korrad nädalas, peamiselt küsimusteks</label>
+          <label><input type="radio" name="q1" value="c"> Peaaegu iga päev, ka tööülesannete jaoks</label>
+        </fieldset>
+        <fieldset><legend>2. Kuidas sa AI-le ülesandeid kirjeldad?</legend>
+          <label><input type="radio" name="q2" value="a"> Ei tea veel päriselt, mida ja kuidas küsida</label>
+          <label><input type="radio" name="q2" value="b"> Kirjutan lühikese küsimuse ja täpsustan vajadusel hiljem</label>
+          <label><input type="radio" name="q2" value="c"> Annan konteksti, näite ja kirjeldan, millist tulemust ootan</label>
+        </fieldset>
+        <fieldset><legend>3. Kas sul on AI-ga tehtud asju, mida kasutad korduvalt (projekt, mall, skill)?</legend>
+          <label><input type="radio" name="q3" value="a"> Mis need on?</label>
+          <label><input type="radio" name="q3" value="b"> Olen proovinud, aga mitte järjepidevalt</label>
+          <label><input type="radio" name="q3" value="c"> Jah, kasutan neid regulaarselt</label>
+        </fieldset>
+        <fieldset><legend>4. Mis sind praegu kõige rohkem huvitab?</legend>
+          <label><input type="radio" name="q4" value="a"> Aru saada, mis AI on ja kas seda on turvaline kasutada</label>
+          <label><input type="radio" name="q4" value="b"> Saada paremaid vastuseid ja töötada tõhusamalt</label>
+          <label><input type="radio" name="q4" value="c"> Vähendada korduvat käsitööd ja automatiseerida</label>
+        </fieldset>
+        <p><button type="submit" class="btn"><b>Näita soovitust</b></button></p>
+        <div class="qz-out" role="status" aria-live="polite" tabindex="-1"></div>
+      </form>
+    </details>
+  </section>
+
   <p class="hm-rule"><span>AI teeb mustandi, sina kontrollid ja otsustad.</span> <a href="juhend/pohitoed/#andmed">Andmete valgusfoor →</a></p>
 </main>
 <section class="hm-about" aria-labelledby="minust-h">
@@ -142,6 +172,6 @@ if(M[h]&&M[h].charAt(0)!=='#')location.replace(M[h]);})();
     </div>
   </div>
 </footer>
-<script src="assets/site.js?v=3"></script>
+<script src="assets/site.js?v=4"></script>
 </body>
 </html>
