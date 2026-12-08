@@ -1,0 +1,29 @@
+/* PilveAIm: tagasiside vorm (sama keel mis esilehel) */
+.fb{margin:48px 0 0;padding:0 16px;font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#34252D}
+.fb-in{max-width:720px;margin:0 auto;padding:26px 24px 24px;background:#FBEFF2;border:1px solid #EAD3DA;border-radius:22px;box-shadow:0 18px 36px -28px rgba(89,38,59,.45)}
+.fb-tag{margin:0;font-family:"Caveat",cursive;font-weight:500;font-size:26px;line-height:1;color:#A0506C}
+.fb h2{margin:4px 0 14px;font-family:"Pilve J","Fraunces",Georgia,serif;font-weight:500;font-size:clamp(22px,3vw,28px);line-height:1.2;color:#59263B}
+.fb-form{display:grid;gap:12px}
+.fb-opts{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.fb-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fb-opts label{position:relative}
+.fb-opts input{position:absolute;opacity:0;width:1px;height:1px}
+.fb-opts span{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:#fff;border:1.5px solid #EAD3DA;color:#59263B;font-weight:700;font-size:16px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.fb-opts span:hover{border-color:#A0506C}
+.fb-opts input:checked+span{background:#59263B;border-color:#59263B;color:#fff}
+.fb-opts input:focus-visible+span{outline:3px solid #A0506C;outline-offset:2px}
+.fb-more{display:grid;gap:8px}
+.fb-more[hidden],.fb-opts[hidden]{display:none}
+.fb-more label{font-weight:700;font-size:15px;color:#59263B;margin-top:4px}
+.fb-more label small{font-weight:400;color:#7A6470}
+.fb textarea{width:100%;font:inherit;font-size:16px;line-height:1.45;padding:10px 12px;border:1.5px solid #EAD3DA;border-radius:12px;background:#fff;color:#34252D;resize:vertical;min-height:84px}
+.fb textarea:focus{outline:3px solid #A0506C;outline-offset:1px;border-color:#A0506C}
+.fb-priv{margin:2px 0 0;font-size:13.5px;color:#7A6470;line-height:1.45}
+.fb-send{justify-self:start;min-height:48px;padding:0 26px;border:0;border-radius:999px;background:#59263B;color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 12px 24px -14px rgba(89,38,59,.65);transition:transform .2s,background .2s}
+.fb-send:hover{background:#6E3550;transform:translateY(-1px)}
+.fb-send:disabled{opacity:.5;cursor:default;transform:none}
+.fb-send:focus-visible{outline:3px solid #A0506C;outline-offset:2px}
+.fb-status{margin:0;min-height:1.4em;font-size:15px;color:#59263B}
+.fb-status a{color:#59263B;font-weight:700}
+@media (max-width:560px){.fb{margin-top:36px;padding:0 12px}.fb-in{padding:22px 18px 20px}.fb-opts span{padding:0 16px}.fb-send{justify-self:stretch}}
+@media (prefers-reduced-motion:reduce){.fb-opts span,.fb-send{transition:none}}
