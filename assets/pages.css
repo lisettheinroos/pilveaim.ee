@@ -147,3 +147,11 @@ main.solo.pg-prose{max-width:680px;margin:0 auto;padding:8px 24px 8px;display:bl
   main.solo.pg-prose{max-width:720px}
   .pg-minust .pg-cloud-bg{left:calc(50% - 470px);width:540px}
 }
+
+/* Minust: pilt tutvustava teksti kõrval, ilma foto-pilveta. Hero-l on ainult pealkiri ja pilv selle taga */
+.pg-minust .pg-in{grid-template-columns:minmax(0,1fr)}
+.pg-prose .pg-photo-in{float:left;display:block;width:190px;height:190px;margin:6px 30px 14px 0;border-width:6px;shape-outside:circle(50%);grid-area:auto}
+.pg-prose .pg-rule{clear:both}
+@media (max-width:860px){
+  .pg-prose .pg-photo-in{float:none;margin:6px auto 20px;width:150px;height:150px}
+}
