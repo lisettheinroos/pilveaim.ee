@@ -178,37 +178,38 @@
 /* Iga vastuse väärtus näitab taset: 0 baastase, 1 kasutaja, 2 edasijõudnu, 3 ekspert.
    lvl:false = küsimus on profiilis, aga ei mõjuta taset. gate = see vastus jätab tulemuseks sammu 1. */
 var Q=[
- {k:'Kui tihti',t:'Kui tihti sa AI-d kasutad?',o:[
-  ['Pole veel proovinud või proovisin paar korda',0],
+ {k:'Kui tihti',t:'Kui tihti sa AI-d kasutad?',lvl:false,fixed:true,o:[
+  ['Veel mitte või olen proovinud ainult paar korda',0],
   ['Aeg-ajalt, kui mõni küsimus tekib',0],
-  ['Peaaegu iga päev, kodus või tööl',1],
-  ['Iga päev ja sageli ühe ülesande mitmes etapis',2]]},
+  ['Mitu korda nädalas',1],
+  ['Iga päev',2]]},
  {k:'Milleks kasutad',t:'Milleks sa AI-d kõige rohkem kasutad?',o:[
-  ['Lihtsateks küsimusteks, nagu otsingumootoris',0],
-  ['Kirjade mustanditeks, kokkuvõteteks ja info koondamiseks mitmest kohast',1],
-  ['Suuremateks ülesanneteks, mida teen AI-ga mitmes etapis algusest lõpuni',2],
-  ['Uute lahenduste loomiseks, näiteks oma tööriista või õpimängu tegemiseks',3]]},
- {k:'Kuidas küsid',t:'Kuidas sa AI-lt küsid?',o:[
-  ['Kirjutan lühikese küsimuse ja lepin esimese vastusega',0],
-  ['Annan tausta ja näiteid ning palun vajadusel parandada',1],
-  ['Hoian korduva tausta ühes kohas (projektis või püsijuhises, mida AI iga kord arvestab) ja valin tööriista ülesande järgi',2],
-  ['Katsetan eri lahendusi ja võrdlen, milline töötab kõige paremini',3]]},
- {k:'Kontroll',t:'Kuidas sa andmeid ja vastuseid kontrollid?',o:[
-  ['Ma pole sellele eriti mõelnud',0],
-  ['Ma ei sisesta tundlikke andmeid ning loen vastuse alati üle',1],
-  ['Kontrollin olulisi fakte allikast ja vastutan tulemuse eest',2],
-  ['Enne uue lahenduse kasutuselevõttu mõtlen läbi, mis võib valesti minna ja keda see mõjutab',3]],gate:0},
- {k:'Korduvad asjad',t:'Mis juhtub asjadega, mida teed ikka ja jälle?',o:[
-  ['Teen neid käsitsi nagu ennegi',0],
-  ['Kirjutan AI-le samad küsimused iga kord uuesti',1],
-  ['Mul on valmis mall või salvestatud juhis, mille annan AI-le ette',2],
-  ['Osa samme käib juba ise: telefoni otsetee või ajastatud ülesanne teeb need minu eest ära',3]]},
+  ['Küsin sealt asju nagu otsingumootorist',0],
+  ['Kirjutan koos temaga e-kirju, tekste ja kokkuvõtteid',1],
+  ['Teen temaga suuremaid töid algusest lõpuni, näiteks aruande või esitluse',2],
+  ['Teen temaga endale tööriistu või mänge, mida hiljem kasutan',3]]},
+ {k:'Kuidas küsid',t:'Kuidas sa AI-le ülesande ette annad?',o:[
+  ['Kirjutan lühikese küsimuse ja kasutan esimest vastust',0],
+  ['Kirjeldan, mida vajan ja kellele see on, ning parandan vastust vajadusel',1],
+  ['Olen kirjutanud valmis taustajuhise, mida ei pea iga kord uuesti andma',2],
+  ['Proovin sama ülesannet mitme tööriista või võttega ja valin parima tulemuse',3]]},
+ {k:'Kontroll',t:'Kuidas sa AI-ga töötades andmeid ja vastuseid kontrollid?',o:[
+  ['Seda ei ole ma veel teadlikult teinud',0],
+  ['Ei sisesta isiku- ega ettevõtte andmeid ja loen vastuse läbi',1],
+  ['Kontrollin olulised faktid allikast ja vastutan tulemuse eest',2],
+  ['Mõtlen läbi, mis võib valesti minna ja keda see mõjutab',3]],gate:0},
+ {k:'Korduvad asjad',t:'Kuidas sa AI-ga korduvaid ülesandeid teed?',o:[
+  ['Alustan iga kord otsast peale',0],
+  ['Kopeerin vana palve ja kasutan seda uuesti',1],
+  ['Mul on valmis mall või juhis, mille AI-le ette annan',2],
+  ['Osa neist käib ise, näiteks ajastatud ülesande või otsetee kaudu',3]]},
  {k:'Jagamine',t:'Kui sul on AI-ga hea lahendus, mis sellest edasi saab?',lvl:false,o:[
-  ['Hoian selle endale, sest alles õpin',0],
-  ['Näitan seda lähedasele, sõbrale või kolleegile',1],
-  ['Kirjutan lühikese juhise, et teised saaksid ise proovida',2],
+  ['Jääb esialgu minu enda teada',0],
+  ['Näitan seda sõbrale või kolleegile',1],
+  ['Kirjutan lühikese juhendi, et teised saaksid proovida',2],
   ['Teen valmis malli või tööriista, mida teised saavad kohe kasutada',3]]}
 ];
+
 var B=[0.75,1.5,2.25]; /* taseme piirid = skaala tsoonide piirid, nii et nõel ja tekst ei lähe lahku */
 var L=[
  {n:'Baastase',s:1,
@@ -238,8 +239,8 @@ function build(){
     var fs=document.createElement('fieldset');fs.className='bm-q';
     var lg=document.createElement('legend');lg.innerHTML='<b>'+(i+1)+'</b>';lg.appendChild(document.createTextNode(q.t));fs.appendChild(lg);
     var box=document.createElement('div');box.className='bm-opts';
-    /* vastuste järjekord on iga kord erinev, et "parim" vastus ei paistaks asukoha järgi välja */
-    shuffle(q.o.map(function(o,j){return j})).forEach(function(j){
+    /* vastuste järjekord on iga kord erinev, et "parim" vastus ei paistaks asukoha järgi välja; sageduse skaala jääb kindlasse järjekorda */
+    (q.fixed?q.o.map(function(o,j){return j}):shuffle(q.o.map(function(o,j){return j}))).forEach(function(j){
       var w=document.createElement('div');w.className='bm-opt';
       var id='q'+i+'o'+j,inp=document.createElement('input');
       inp.type='radio';inp.name='q'+i;inp.id=id;inp.value=j;
@@ -315,7 +316,7 @@ form.addEventListener('submit',function(e){
     r.appendChild(d);rows.appendChild(r);
   });
   var weak=Q.filter(function(q,i){return sk_(i)&&vals[i]===mn}).map(function(q){return '„'+q.k+'“'});
-  $('bm-prof-n').textContent=mx>mn?'Kõige rohkem saad kasvada siin: '+weak.join(', ')+'. Jagamine ei mõjuta taset.':'Oled kõigis oskustes ühtlaselt samal tasemel. Jagamine ei mõjuta taset.';
+  $('bm-prof-n').textContent=mx>mn?'Kõige rohkem saad kasvada siin: '+weak.join(', ')+'. Sagedus ja jagamine ei mõjuta taset.':'Oled kõigis oskustes ühtlaselt samal tasemel. Sagedus ja jagamine ei mõjuta taset.';
   [].forEach.call($('bm-steps').children,function(li,k){li.classList.toggle('on',k===L0.s-1)});
   [].forEach.call($('bm-scale').children,function(sp,k){sp.classList.toggle('on',k===lv)});
   res.hidden=false;
