@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=DM+Sans:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=20261208b">
+<link rel="stylesheet" href="../assets/site.css?v=20261208c">
 <style>
 .bm-h1{font-family:var(--serif);font-weight:500;font-size:clamp(30px,4.6vw,44px);color:var(--violet);line-height:1.1}
 .bm-tag{font-family:var(--hand);font-size:24px;color:var(--lav);margin-bottom:4px}
@@ -102,8 +102,8 @@
   <section aria-labelledby="bm-h">
     <p class="bm-tag">AI-kiirkontroll</p>
     <h1 id="bm-h" class="bm-h1">Minu AI-tase</h1>
-    <p class="bm-lead">Vasta kuuele küsimusele ja vaata, kust alustada.</p>
-    <p class="bm-note">Vali igas küsimuses vastus, mis on sulle kõige lähemal. Tase näitab, kust edasi minna. See ei ole hinne. Enamik meist on eri asjades eri tasemel. Sinu vastused jäävad ainult sinu brauserisse. Ma ei salvesta neid ega saada kuhugi.</p>
+    <p class="bm-lead">Vasta kuuele küsimusele ja leia endale sobiv järgmine samm.</p>
+    <p class="bm-note">Vali igas küsimuses vastus, mis kirjeldab kõige paremini sinu tänast AI kasutust. Mõni asi võib sul juba hästi välja tulla ja mõnda alles katsetad. Sinu vastused jäävad sinu brauserisse.</p>
   </section>
 
   <form id="bm-form" novalidate>
@@ -179,35 +179,35 @@
    lvl:false = küsimus on profiilis, aga ei mõjuta taset. gate = see vastus jätab tulemuseks sammu 1. */
 var Q=[
  {k:'Kui tihti',t:'Kui tihti sa AI-d kasutad?',lvl:false,fixed:true,o:[
-  ['Veel mitte või olen proovinud ainult paar korda',0],
-  ['Aeg-ajalt, kui mõni küsimus tekib',0],
-  ['Mitu korda nädalas',1],
-  ['Iga päev',2]]},
- {k:'Milleks kasutad',t:'Milleks sa AI-d kõige rohkem kasutad?',o:[
-  ['Küsin sealt asju nagu otsingumootorist',0],
-  ['Kirjutan koos temaga e-kirju, tekste ja kokkuvõtteid',1],
-  ['Teen temaga suuremaid töid algusest lõpuni, näiteks aruande või esitluse',2],
-  ['Oskan vaibkoodida: teen AI-ga valmis oma rakendusi ja tööriistu',3]]},
- {k:'Kuidas küsid',t:'Kuidas sa AI-le ülesande ette annad?',o:[
-  ['Kirjutan lühikese küsimuse ja kasutan esimest vastust',0],
-  ['Kirjeldan, mida vajan ja kellele see on, ning parandan vastust vajadusel',1],
-  ['Olen kirjutanud valmis taustajuhise, mida ei pea iga kord uuesti andma',2],
-  ['Proovin sama ülesannet mitme tööriista või võttega ja valin parima tulemuse',3]]},
- {k:'Kontroll',t:'Kuidas sa AI-ga töötades andmeid ja vastuseid kontrollid?',o:[
-  ['Seda ei ole ma veel teadlikult teinud',0],
-  ['Ei sisesta isiku- ega ettevõtte andmeid ja loen vastuse läbi',1],
-  ['Kontrollin olulised faktid allikast ja vastutan tulemuse eest',2],
-  ['Mõtlen läbi, mis võib valesti minna ja keda see mõjutab',3]],gate:0},
- {k:'Korduvad asjad',t:'Kuidas sa AI-ga korduvaid ülesandeid teed?',o:[
-  ['Alustan iga kord otsast peale',0],
-  ['Kopeerin vana palve ja kasutan seda uuesti',1],
-  ['Mul on valmis mall või juhis, mille AI-le ette annan',2],
-  ['Osa neist käib ise, näiteks ajastatud ülesande või otsetee kaudu',3]]},
- {k:'Skillid ja agendid',t:'Kas oled kasutanud AI skille või agente?',o:[
-  ['Ei ole neist veel kuulnud või pole proovinud',0],
-  ['Olen kasutanud teiste tehtud skilli või agenti',1],
-  ['Olen ise teinud skilli, mida AI oskab vajadusel kasutada',2],
-  ['Olen ise teinud AI-agendi või töövoo, mis teeb ülesande minu eest ära',3]]}
+  ['Ma pole AI-d veel kasutanud või olen seda vaid paar korda proovinud.',0],
+  ['Kasutan AI-d aeg-ajalt, kui mul tekib mõni küsimus.',0],
+  ['Kasutan AI-d mitu korda nädalas.',1],
+  ['Kasutan AI-d iga päev.',2]]},
+ {k:'Milleks kasutad',t:'Milleks sa AI-d kasutad?',o:[
+  ['Küsin AI-lt infot, nagu kasutaksin otsingumootorit.',0],
+  ['Kasutan AI-d, et kirjutada e-kirju, muid tekste või kokkuvõtteid.',1],
+  ['Kasutan AI-d suurema ülesande juures algusest lõpuni, näiteks aruande või esitluse tegemisel.',2],
+  ['Loon AI abil oma rakendusi või tööriistu.',3]]},
+ {k:'Kuidas küsid',t:'Kuidas sa AI-le ülesannet kirjeldad?',o:[
+  ['Kirjutan lühikese küsimuse ja kasutan esimest vastust.',0],
+  ['Selgitan, mida vajan ja kellele tulemus on mõeldud. Vajadusel palun vastust kohendada.',1],
+  ['Mul on valmis juhis, kus on vajalik taust juba kirjas. Kasutan seda uuesti.',2],
+  ['Proovin sama ülesannet mitmel viisil või eri tööriistadega ja valin sobivaima vastuse.',3]]},
+ {k:'Kontroll',t:'Mida teed, et AI-d kasutades andmeid kaitsta ja vastuseid kontrollida?',o:[
+  ['Ma pole sellele veel teadlikult tähelepanu pööranud.',0],
+  ['Hoian isiku- ja ettevõtte andmed vestlusest väljas ning loen vastuse läbi.',1],
+  ['Kontrollin olulisi fakte allikast ja otsustan ise, kas vastust saab kasutada.',2],
+  ['Mõtlen läbi, mis võib valesti minna ja keda see võib mõjutada.',3]],gate:0},
+ {k:'Korduvad asjad',t:'Kuidas kasutad AI-d, kui sama ülesanne tuleb uuesti ette?',o:[
+  ['Kirjutan iga kord uue palve.',0],
+  ['Kopeerin varasema palve ja kasutan seda uuesti.',1],
+  ['Kasutan valmis malli või juhist, mille olen korduvaks kasutamiseks ette valmistanud.',2],
+  ['Osa tööst toimub automaatselt, näiteks ajastatud ülesande või otsetee abil.',3]]},
+ {k:'Skillid ja agendid',t:'Kas oled kasutanud AI-skille või agente?',h:'Skill annab AI-le kindla ülesande jaoks juhised. Agent saab ülesande täitmiseks ise mitu sammu teha.',o:[
+  ['Ma pole neist veel kuulnud või pole neid proovinud.',0],
+  ['Olen kasutanud kellegi teise loodud skilli või agenti.',1],
+  ['Olen ise loonud skilli, mille juhiseid AI saab vajadusel kasutada.',2],
+  ['Olen ise loonud AI-agendi või töövoo, mis teeb ülesande minu eest ära.',3]]}
 ];
 
 var B=[0.75,1.5,2.25]; /* taseme piirid = skaala tsoonide piirid, nii et nõel ja tekst ei lähe lahku */
@@ -238,6 +238,7 @@ function build(){
   Q.forEach(function(q,i){
     var fs=document.createElement('fieldset');fs.className='bm-q';
     var lg=document.createElement('legend');lg.innerHTML='<b>'+(i+1)+'</b>';lg.appendChild(document.createTextNode(q.t));fs.appendChild(lg);
+    if(q.h){var hp=document.createElement('p');hp.className='small bm-hint';hp.textContent=q.h;fs.appendChild(hp)}
     var box=document.createElement('div');box.className='bm-opts';
     /* vastuste järjekord on iga kord erinev, et "parim" vastus ei paistaks asukoha järgi välja; sageduse skaala jääb kindlasse järjekorda */
     (q.fixed?q.o.map(function(o,j){return j}):shuffle(q.o.map(function(o,j){return j}))).forEach(function(j){
