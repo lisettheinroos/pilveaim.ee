@@ -187,7 +187,7 @@ var Q=[
   ['Küsin sealt asju nagu otsingumootorist',0],
   ['Kirjutan koos temaga e-kirju, tekste ja kokkuvõtteid',1],
   ['Teen temaga suuremaid töid algusest lõpuni, näiteks aruande või esitluse',2],
-  ['Teen temaga endale tööriistu või mänge, mida hiljem kasutan',3]]},
+  ['Oskan vaibkoodida: teen AI-ga valmis oma rakendusi ja tööriistu',3]]},
  {k:'Kuidas küsid',t:'Kuidas sa AI-le ülesande ette annad?',o:[
   ['Kirjutan lühikese küsimuse ja kasutan esimest vastust',0],
   ['Kirjeldan, mida vajan ja kellele see on, ning parandan vastust vajadusel',1],
@@ -203,11 +203,11 @@ var Q=[
   ['Kopeerin vana palve ja kasutan seda uuesti',1],
   ['Mul on valmis mall või juhis, mille AI-le ette annan',2],
   ['Osa neist käib ise, näiteks ajastatud ülesande või otsetee kaudu',3]]},
- {k:'Jagamine',t:'Kui sul on AI-ga hea lahendus, mis sellest edasi saab?',lvl:false,o:[
-  ['Jääb esialgu minu enda teada',0],
-  ['Näitan seda sõbrale või kolleegile',1],
-  ['Kirjutan lühikese juhendi, et teised saaksid proovida',2],
-  ['Teen valmis malli või tööriista, mida teised saavad kohe kasutada',3]]}
+ {k:'Skillid ja agendid',t:'Kas oled kasutanud AI skille või agente?',o:[
+  ['Ei ole neist veel kuulnud või pole proovinud',0],
+  ['Olen kasutanud teiste tehtud skilli või agenti',1],
+  ['Olen ise teinud skilli, mida AI oskab vajadusel kasutada',2],
+  ['Olen ise teinud AI-agendi või töövoo, mis teeb ülesande minu eest ära',3]]}
 ];
 
 var B=[0.75,1.5,2.25]; /* taseme piirid = skaala tsoonide piirid, nii et nõel ja tekst ei lähe lahku */
@@ -306,7 +306,7 @@ form.addEventListener('submit',function(e){
   L0.c.forEach(function(c,k){var x=document.createElement('a');x.className='btn'+(k?' btn-ghost':'');x.href=c[0];if(c[2]){var sm=document.createElement('small');sm.textContent=c[2];x.appendChild(sm)}var bb=document.createElement('b');bb.textContent=c[1];x.appendChild(bb);cta.appendChild(x)});
   /* profiil: iga küsimus eraldi, tugevaim rida esile */
   var rows=$('bm-rows');rows.innerHTML='';var sk=vals.filter(function(v,i){return i>0&&Q[i].lvl!==false}),mx=Math.max.apply(null,sk),mn=Math.min.apply(null,sk);
-  /* tugevaim ja nõrgim arvutatakse oskuste küsimustest: sagedus ja jagamine jäävad välja */
+  /* tugevaim ja nõrgim arvutatakse oskuste küsimustest: sagedus jääb välja */
   function sk_(i){return i>0&&Q[i].lvl!==false}
   Q.forEach(function(q,i){
     var r=document.createElement('div');r.className='bm-row'+(sk_(i)&&vals[i]===mx&&mx>mn?' top':'');
@@ -316,7 +316,7 @@ form.addEventListener('submit',function(e){
     r.appendChild(d);rows.appendChild(r);
   });
   var weak=Q.filter(function(q,i){return sk_(i)&&vals[i]===mn}).map(function(q){return '„'+q.k+'“'});
-  $('bm-prof-n').textContent=mx>mn?'Kõige rohkem saad kasvada siin: '+weak.join(', ')+'. Sagedus ja jagamine ei mõjuta taset.':'Oled kõigis oskustes ühtlaselt samal tasemel. Sagedus ja jagamine ei mõjuta taset.';
+  $('bm-prof-n').textContent=mx>mn?'Kõige rohkem saad kasvada siin: '+weak.join(', ')+'. Sagedus ei mõjuta taset.':'Oled kõigis oskustes ühtlaselt samal tasemel. Sagedus ei mõjuta taset.';
   [].forEach.call($('bm-steps').children,function(li,k){li.classList.toggle('on',k===L0.s-1)});
   [].forEach.call($('bm-scale').children,function(sp,k){sp.classList.toggle('on',k===lv)});
   res.hidden=false;
