@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=DM+Sans:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261208f">
+<link rel="stylesheet" href="assets/site.css?v=20261208g">
 <script>
 (function(){var h=location.hash.slice(1);if(!h)return;
 var M={alusta:'juhend/pohitoed/#alusta',lingid:'juhend/pohitoed/#lingid',andmed:'juhend/pohitoed/#andmed',minuclaude:'seadistamine/',vordlus:'seadistamine/vordlus/',
@@ -106,22 +106,37 @@ if(M[h]&&M[h].charAt(0)!=='#')location.replace(M[h]);})();
       <p class="hm-cta-sub">Kiirkontroll võtab umbes minuti ja soovitab, kust alustada. Soovi korral alusta kohe algusest.</p>
       <p class="hm-slogan">Aitan sul AI enda heaks tööle panna.</p>
     </div>
-    <div class="hm-art"><svg class="hm-cloud" viewBox="-2 0 62 34" aria-hidden="true"><defs><linearGradient id="hmg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset="1" stop-color="#F7DCE4" stop-opacity=".9"/></linearGradient></defs><path fill="url(#hmg)" d="M8 30 C1 30 1 21 8 20 C7 13 14 10 19 13 C21 5 33 3 37 11 C41 7 50 9 50 17 C57 17 58 29 51 30 Z"/></svg></div>
+    <div class="hm-art">
+      <svg class="hm-cloud" viewBox="-2 0 62 34" aria-hidden="true"><defs><linearGradient id="hmg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset="1" stop-color="#F7DCE4" stop-opacity=".9"/></linearGradient></defs><path fill="url(#hmg)" d="M8 30 C1 30 1 21 8 20 C7 13 14 10 19 13 C21 5 33 3 37 11 C41 7 50 9 50 17 C57 17 58 29 51 30 Z"/></svg>
+      <figure class="hm-chat" aria-labelledby="hm-chat-t">
+        <figcaption id="hm-chat-t" class="hm-chat-try">proovi nii:</figcaption>
+        <div class="hm-chat-tabs" role="tablist" aria-label="Näidisprompt">
+          <button type="button" role="tab" aria-selected="true" data-i="0">Nädalamenüü</button><button type="button" role="tab" aria-selected="false" data-i="1">Rahulik kiri</button><button type="button" role="tab" aria-selected="false" data-i="2">Kodutöö</button>
+        </div>
+        <div class="hm-chat-body" aria-live="polite">
+          <p class="hm-msg hm-me"><span class="hm-who">mina</span><span class="hm-txt" data-k="q">Tee viie õhtusöögi menüü neljaliikmelisele perele. Üks õhtu olgu alla 20 minuti. Lisa poenimekiri poe osakondade kaupa.</span></p>
+          <p class="hm-msg hm-ai"><span class="hm-who">Claude</span><span class="hm-txt" data-k="a">Siin on viie õhtu menüü. Kolmapäev on kiire õhtu: köögiviljapasta 20 minutiga. Poenimekirja panin osakondade kaupa, et saaksid poes järjest liikuda.</span></p>
+        </div>
+        <div class="hm-chat-bar"><span>Vasta Claude'ile…</span><i aria-hidden="true">↑</i></div>
+        <p class="hm-chat-foot"><button type="button" class="hm-copy">Kopeeri prompt</button> <a href="hakid.html">Veel 40 nippi →</a></p>
+        <p class="hm-chat-note">Claude'i vastus on lühendatud näide.</p>
+      </figure>
+    </div>
   </div>
 </section>
 <main id="main" class="home">
   <section class="hm-paths" aria-labelledby="teekonnad">
     <h2 id="teekonnad" class="hm-h">Millest alustame?</h2>
-    <div class="hm-grid">
-      <article class="hm-card hm-main"><p class="hm-lvl">Baastase</p><h3>AI on minu jaoks uus</h3><p>Mis on AI, mida sellega teha saab ja kuidas turvaliselt alustada?</p><ul class="hm-pts"><li>AI põhimõisted</li><li>esimesed sammud</li><li>turvaline kasutamine</li><li>esimene praktiline prompt</li></ul><a class="btn btn-light" href="juhend/pohitoed/">Alusta siit →</a></article>
-      <article class="hm-card"><p class="hm-lvl">Kasutaja</p><h3>Kasutan AI-d, aga tahan osata rohkem</h3><p>Õpi paremini küsima, projekte kasutama ja AI vastuseid kriitiliselt hindama.</p><ul class="hm-pts"><li>paremad promptid</li><li>projektid ja vestlused</li><li>dokumendid ja tabelid</li><li>tulemuste kontrollimine</li></ul><a class="btn" href="juhend/igapaev/">Vaata praktilisi nõuandeid →</a></article>
-      <article class="hm-card"><p class="hm-lvl">Edasijõudnu ja ekspert</p><h3>Tahan vähem käsitsi tööd teha</h3><p>Uuri, milliseid igapäevaseid ülesandeid saab AI abil lihtsustada või automatiseerida.</p><ul class="hm-pts"><li>korduvate ülesannete leidmine</li><li>skillid</li><li>ajastatud ülesanded</li><li>AI-agendid ja Cowork</li></ul><a class="btn" href="juhend/automatiseeri/">Vaata, kuidas →</a></article>
-    </div>
+    <ol class="hm-rows">
+      <li><a class="hm-row" href="juhend/pohitoed/"><span class="hm-n" aria-hidden="true">1</span><span class="hm-rt"><span class="hm-lvl">Baastase</span><span class="hm-t">AI on minu jaoks uus</span></span><span class="hm-rd">Mis on AI, mida sellega teha saab ja kuidas turvaliselt alustada?<span class="hm-pts"><span>AI põhimõisted</span><span>esimesed sammud</span><span>turvaline kasutamine</span><span>esimene praktiline prompt</span></span></span><span class="hm-go" aria-hidden="true">→</span></a><span class="hm-note" aria-hidden="true">alusta siit</span></li>
+      <li><a class="hm-row" href="juhend/igapaev/"><span class="hm-n" aria-hidden="true">2</span><span class="hm-rt"><span class="hm-lvl">Kasutaja</span><span class="hm-t">Kasutan AI-d, aga tahan osata rohkem</span></span><span class="hm-rd">Õpi paremini küsima, projekte kasutama ja AI vastuseid kriitiliselt hindama.<span class="hm-pts"><span>paremad promptid</span><span>projektid ja vestlused</span><span>dokumendid ja tabelid</span><span>tulemuste kontrollimine</span></span></span><span class="hm-go" aria-hidden="true">→</span></a></li>
+      <li><a class="hm-row" href="juhend/automatiseeri/"><span class="hm-n" aria-hidden="true">3</span><span class="hm-rt"><span class="hm-lvl">Edasijõudnu ja ekspert</span><span class="hm-t">Tahan vähem käsitsi tööd teha</span></span><span class="hm-rd">Uuri, milliseid igapäevaseid ülesandeid saab AI abil lihtsustada või automatiseerida.<span class="hm-pts"><span>korduvate ülesannete leidmine</span><span>skillid</span><span>ajastatud ülesanded</span><span>AI-agendid ja Cowork</span></span></span><span class="hm-go" aria-hidden="true">→</span></a></li>
+    </ol>
     <p class="hm-toc"><a href="juhend/">Vaata kogu sisukorda →</a></p>
     <p class="hm-baro"><span>Ei tea, kust alustada?</span> <a href="kiirkontroll/">Tee AI-taseme kiirkontroll →</a></p>
   </section>
 
-  <p class="hm-rule"><span>AI teeb mustandi, sina kontrollid ja otsustad.</span> <a href="juhend/pohitoed/#andmed">Andmete valgusfoor →</a></p>
+  <p class="hm-rule"><span class="hm-words">AI teeb mustandi, sina kontrollid ja otsustad.</span> <a href="juhend/pohitoed/#andmed">Andmete valgusfoor →</a></p>
 </main>
 <section class="hm-about" aria-labelledby="minust-h">
   <div class="hm-about-in">
@@ -145,5 +160,6 @@ if(M[h]&&M[h].charAt(0)!=='#')location.replace(M[h]);})();
   </div>
 </footer>
 <script src="assets/site.js?v=5"></script>
+<script src="assets/home.js?v=1"></script>
 </body>
 </html>

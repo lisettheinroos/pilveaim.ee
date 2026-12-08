@@ -902,3 +902,93 @@ main.home{max-width:1100px;gap:56px;padding-top:16px}
 /* Menüü sildid suurtähtedega */
 .sh-nav a{text-transform:uppercase;letter-spacing:.08em;font-size:13px;font-weight:700}
 @media (max-width:560px){.sh-nav a{padding:0 9px;font-size:12px;letter-spacing:.06em}}
+
+/* ===== Esileht v2 (12.2026): päris näide, toimetuslik loend, sõnad kerimisel ===== */
+/* Hero: peen tera, et pind ei mõjuks plastilisena */
+.hm-hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .15 0 0 0 0 .23 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hm-kw::after{animation:hm-draw 1.1s .5s cubic-bezier(.6,0,.2,1) both}
+@keyframes hm-draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.hm-hero h1,.hm-lead,.hm-cta,.hm-cta-sub,.hm-slogan{animation:hm-rise .8s cubic-bezier(.2,.7,.2,1) both}
+.hm-lead{animation-delay:.12s}.hm-cta{animation-delay:.22s}.hm-cta-sub{animation-delay:.28s}.hm-slogan{animation-delay:.34s}
+@keyframes hm-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* Hero paremal: vestluskaart pilve peal */
+.hm-art{position:relative!important;inset:auto!important;transform:none!important;width:auto!important;aspect-ratio:auto!important;display:grid;place-items:center;max-width:none!important;margin:0!important}
+.hm-art .hm-cloud{position:absolute;z-index:0;width:150%!important;max-width:none;left:-14%;top:50%;margin:0!important;transform:translateY(-50%);animation:none}
+.hm-art .hm-cloud path{animation:pa-drift 20s ease-in-out infinite alternate}
+.hm-chat{position:relative;z-index:1;width:100%;max-width:440px;margin:0;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border:1px solid #EAD3DA;border-radius:24px;padding:22px 22px 16px;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 40px 70px -40px rgba(89,38,59,.55),0 10px 24px -18px rgba(89,38,59,.35);animation:hm-rise .9s .3s cubic-bezier(.2,.7,.2,1) both}
+.hm-chat-try{position:absolute;top:-34px;left:8px;font-family:var(--hand);font-size:28px;line-height:1;color:var(--lav);transform:rotate(-3deg)}
+.hm-chat-try::after{content:"";display:inline-block;width:34px;height:22px;margin-left:4px;vertical-align:-14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 22' fill='none' stroke='%23A0506C' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M2 4c10 0 20 4 26 14M28 18l-6-1M28 18l1-6'/%3E%3C/svg%3E") no-repeat}
+.hm-chat-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.hm-chat-tabs button{font:inherit;font-size:13px;font-weight:600;color:var(--violet);background:#FBEFF2;border:1px solid transparent;border-radius:999px;padding:6px 12px;cursor:pointer;transition:background .2s,color .2s}
+.hm-chat-tabs button:hover{border-color:var(--lilac)}
+.hm-chat-tabs button[aria-selected=true]{background:var(--violet);color:#fff}
+.hm-chat-body{display:grid;gap:12px;min-height:230px;align-content:start}
+.hm-msg{margin:0;display:grid;gap:4px;font-size:15px;line-height:1.5;max-width:88%}
+.hm-who{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.hm-me{justify-self:end}
+.hm-me .hm-who{text-align:right}
+.hm-me .hm-txt{background:#fff;border:1.5px solid var(--violet);border-radius:18px 18px 4px 18px;padding:10px 14px;color:var(--ink)}
+.hm-ai .hm-txt{background:#F7ECEF;border-radius:18px 18px 18px 4px;padding:10px 14px;color:var(--ink)}
+.hm-ai .hm-who::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:#D97757;vertical-align:0}
+.hm-txt.typing::after{content:"";display:inline-block;width:2px;height:1em;margin-left:2px;background:var(--violet);vertical-align:-2px;animation:hm-blink .8s steps(1) infinite}
+@keyframes hm-blink{50%{opacity:0}}
+.hm-chat-bar{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #EAD3DA;border-radius:16px;padding:9px 9px 9px 14px;color:#A08A95;font-size:14px;background:#fff}
+.hm-chat-bar i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:#D97757;color:#fff;font-weight:700}
+.hm-chat-foot{margin:12px 0 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.hm-copy{font:inherit;font-size:13.5px;font-weight:700;color:var(--violet);background:#FCE6EA;border:1px solid var(--lilac);border-radius:999px;padding:7px 14px;cursor:pointer}
+.hm-copy:hover{background:#F9D4DB;border-color:var(--violet)}
+.hm-copy.done{background:var(--violet);color:#fff;border-color:var(--violet)}
+.hm-chat-foot a{font-size:14px;font-weight:700;color:var(--violet);text-underline-offset:3px}
+.hm-chat-note{margin:8px 0 0;font-size:12px;color:var(--muted)}
+@media (min-width:861px){.hm-in{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}.hm-text{max-width:560px}.hm-chat{margin-left:auto!important}}
+@media (max-width:860px){.hm-art{margin:56px 0 0!important}.hm-art .hm-cloud{width:170%!important;left:-20%;top:42%}.hm-chat{max-width:520px}.hm-chat-body{min-height:0}}
+
+/* Teekonnad: toimetuslik loend kolme ühesuguse kaardi asemel */
+.hm-rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.hm-rows li{position:relative;border-bottom:1px solid var(--line)}
+.hm-row{display:grid;grid-template-columns:64px minmax(0,1.05fr) minmax(0,1.2fr) 52px;gap:8px 28px;align-items:center;padding:28px 8px;text-decoration:none;color:var(--ink);position:relative;transition:background .3s}
+.hm-row::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#FBEFF2,rgba(251,239,242,0));opacity:0;transition:opacity .3s;z-index:-1;border-radius:18px}
+.hm-row:hover::before,.hm-row:focus-visible::before{opacity:1}
+.hm-n{font-family:var(--serif);font-weight:300;font-size:64px;line-height:.8;color:var(--lilac);font-variant-numeric:lining-nums;transition:color .3s}
+.hm-row:hover .hm-n{color:var(--lav)}
+.hm-rt{display:grid;gap:6px}
+.hm-rows .hm-lvl{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--lav)}
+.hm-t{font-family:var(--serif);font-size:clamp(23px,2.5vw,30px);line-height:1.15;color:var(--violet);letter-spacing:-.01em}
+.hm-rd{display:grid;gap:10px;font-size:15.5px;color:var(--muted);line-height:1.5}
+.hm-rd .hm-pts{display:flex;flex-wrap:wrap;gap:6px}
+.hm-rd .hm-pts span{font-size:13px;padding:3px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--violet)}
+.hm-go{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--violet);color:var(--violet);font-size:20px;font-weight:700;transition:background .3s,color .3s,transform .3s cubic-bezier(.2,.7,.2,1)}
+.hm-row:hover .hm-go,.hm-row:focus-visible .hm-go{background:var(--violet);color:#fff;transform:translateX(6px)}
+.hm-rows li:first-child .hm-go{background:var(--violet);color:#fff}
+.hm-note{position:absolute;right:66px;top:10px;font-family:var(--hand);font-size:22px;color:var(--lav);transform:rotate(-4deg);pointer-events:none}
+@media (max-width:820px){
+  .hm-row{grid-template-columns:44px minmax(0,1fr) 44px;gap:10px 14px;padding:22px 4px;align-items:start}
+  .hm-n{font-size:46px}
+  .hm-rd{grid-column:2/3;grid-row:2}
+  .hm-go{width:40px;height:40px;font-size:17px;grid-column:3;grid-row:1}
+  .hm-note{right:auto;left:62px;top:-4px;font-size:20px}
+  .hm-rows li:first-child .hm-row{padding-top:30px}
+}
+
+/* Põhireegel: sõnad süttivad kerimisel */
+.hm-words .w{opacity:.18;transition:opacity .25s linear}
+.hm-words .w.on{opacity:1}
+
+/* Mobiilimenüü ühel real, ilma üksiku sõnata teisel real */
+@media (max-width:560px){
+  .sh-nav{flex-wrap:nowrap;overflow-x:auto;width:calc(100% + 32px);margin:0 -16px;padding:0 16px;gap:0;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}
+  .sh-nav::-webkit-scrollbar{display:none}
+  .sh-nav a{flex:none;padding:0 10px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .hm-kw::after,.hm-hero h1,.hm-lead,.hm-cta,.hm-cta-sub,.hm-slogan,.hm-chat,.hm-art .hm-cloud path{animation:none!important}
+  .hm-words .w{opacity:1!important}
+  .hm-row,.hm-go,.hm-n{transition:none}
+}
+/* v2 peenhäälestus */
+@media (min-width:861px){.hm-art .hm-cloud{width:128%!important;left:-14%;top:56%;opacity:.9}}
+.hm-note{right:4px;top:12px}
+@media (max-width:860px){.hm-chat-body{min-height:270px}}
+@media (max-width:820px){.hm-note{right:auto;left:62px;top:-4px}}
