@@ -124,3 +124,48 @@
   }
   if (document.body) banner(); else document.addEventListener('DOMContentLoaded', banner);
 })();
+
+/* Anonüümne statistika GoatCounterisse, ilma küpsisteta:
+   lehe külastus, Instagrami lühiaadressid (?l=...), promptide kopeerimine ja kiirkontrolli alustamine.
+   Numbrid: /kiirkontroll/statistika/ ja pilveaim.goatcounter.com */
+(function(){
+  if (window.__pilveaimGc) return; window.__pilveaimGc = true;
+  var GC = 'https://pilveaim.goatcounter.com/count';
+  function send(q){
+    try{
+      var u = GC + '?' + Object.keys(q).map(function(k){ return k + '=' + encodeURIComponent(q[k]); }).join('&') + '&rnd=' + Math.random();
+      if (window.fetch) fetch(u, { mode: 'no-cors', keepalive: true, credentials: 'omit' }).catch(function(){});
+      else new Image().src = u;
+    }catch(e){}
+  }
+  function ev(name, title){ send({ p: name, t: title || name, e: 'true' }); }
+  function slug(s){ return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48); }
+  function page(){ return location.pathname.replace(/^\/+|\/+$/g, '').replace(/\.html$/, '').replace(/(^|\/)index$/, '').replace(/\//g, '-') || 'esileht'; }
+  if (/bot|crawl|spider|headless/i.test(navigator.userAgent)) return;
+
+  /* 1. lehe külastus */
+  send({ p: location.pathname, t: document.title, r: document.referrer, s: [screen.width, screen.height, window.devicePixelRatio || 1].join(',') });
+
+  /* 2. Instagrami lühiaadress, nt pilveaim.ee/promptid suunab siia kujul ?l=promptid; aadressiribalt võetakse see ära */
+  try{
+    var m = /[?&]l=([a-z0-9-]{1,30})/.exec(location.search);
+    if (m){ ev('lyhiaadress-' + m[1], 'Lühiaadress: /' + m[1]); history.replaceState(null, '', location.pathname + location.hash); }
+  }catch(e){}
+
+  /* 3. prompti kopeerimine (nupp „Kopeeri“) */
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('button.copy');
+    if (!b) return;
+    var box = b.closest('li.hack, .card, li, section');
+    var h = box && box.querySelector('h3, h4, h2');
+    var name = box && box.id ? box.id : slug(h && h.textContent);
+    ev('kopeeri-' + page() + '-' + (name || 'muu'), 'Kopeeris prompti: ' + ((h && h.textContent.replace(/\s+/g, ' ').trim().slice(0, 70)) || name || 'muu'));
+  }, true);
+
+  /* 4. kiirkontrolli alustamine (esimene vastus); lõpetamist loeb kiirkontrolli leht ise (tase-...) */
+  var f = document.getElementById('bm-form');
+  if (f){
+    var started = false;
+    f.addEventListener('change', function(){ if (started) return; started = true; ev('kiirkontroll-alustas', 'Kiirkontroll: alustas'); });
+  }
+})();
