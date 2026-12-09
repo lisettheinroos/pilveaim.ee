@@ -8,7 +8,7 @@
   var s=document.currentScript;
   if(!s||document.getElementById('fb'))return;
 
-  var css=document.createElement('link');css.rel='stylesheet';css.href=s.src.replace(/feedback\.js.*$/,'feedback.css?v=1');
+  var css=document.createElement('link');css.rel='stylesheet';css.href=s.src.replace(/feedback\.js.*$/,'feedback.css?v=2');
   document.head.appendChild(css);
 
   var sec=document.createElement('section');sec.id='fb';sec.className='fb';sec.setAttribute('aria-labelledby','fb-h');
@@ -22,12 +22,14 @@
           '<label><input type="radio" name="fb-v" value="Osaliselt"><span>Osaliselt</span></label>'+
           '<label><input type="radio" name="fb-v" value="Ei"><span>Ei</span></label>'+
         '</fieldset>'+
+        '<p class="fb-thanks" role="status" aria-live="polite" hidden>✓ Aitäh! Sinu vastus on kirjas.</p>'+
+        '<button type="button" class="fb-add" aria-expanded="false" hidden>Tahan paar sõna lisada</button>'+
         '<div class="fb-more" hidden>'+
           '<label for="fb-good">Mis oli kasulik? <small>(valikuline)</small></label>'+
           '<textarea id="fb-good" rows="3" maxlength="800"></textarea>'+
           '<label for="fb-miss">Mis jäi puudu? <small>(valikuline)</small></label>'+
           '<textarea id="fb-miss" rows="3" maxlength="800"></textarea>'+
-          '<p class="fb-priv">Ma ei küsi sinu nime ega e-posti.'+(ENDPOINT?'':' Kiri saadetakse sinu e-posti rakendusest, seega näen ka sinu aadressi.')+'</p>'+
+          '<p class="fb-priv">'+(ENDPOINT?'Ma ei küsi sinu nime ega e-posti.':'Kiri läheb sinu e-posti rakendusest, seega näen ainult sinu e-posti aadressi.')+'</p>'+
           '<button type="submit" class="fb-send">Saada tagasiside</button>'+
         '</div>'+
         '<p class="fb-status" role="status" aria-live="polite"></p>'+
@@ -38,6 +40,8 @@
   if(foot&&foot.parentNode)foot.parentNode.insertBefore(sec,foot);else document.body.appendChild(sec);
 
   var form=sec.querySelector('form'),more=sec.querySelector('.fb-more'),st=sec.querySelector('.fb-status');
+  var thanks=sec.querySelector('.fb-thanks'),add=sec.querySelector('.fb-add');
+  add.addEventListener('click',function(){more.hidden=false;add.hidden=true;add.setAttribute('aria-expanded','true');document.getElementById('fb-good').focus();});
   var radios=[].slice.call(form.querySelectorAll('input[name=fb-v]'));
   /* anonüümne loendus: esimene valik (jah/osaliselt/ei) lehe kohta läheb GoatCounterisse, ilma küpsiste ja tekstita */
   var gcSent=false;
@@ -51,7 +55,7 @@
   }
   radios.forEach(function(r){r.addEventListener('change',function(){
     gcCount(r.value);
-    more.hidden=false;st.textContent='';
+    thanks.hidden=false;if(more.hidden)add.hidden=false;st.textContent='';
     var g=document.getElementById('fb-good'),m=document.getElementById('fb-miss');
     if(r.value==='Ei'&&!m.value)m.placeholder='Mida sa otsisid, aga ei leidnud?';
     if(r.value==='Jah'&&!g.value)g.placeholder='Mis aitas kõige rohkem?';
