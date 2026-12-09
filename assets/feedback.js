@@ -67,3 +67,45 @@
     location.href=url;
   });
 })();
+
+/* Kasutusstatistika: Google Tag Manager (konteiner GTM-NSRPCNJS, sees Google Analytics).
+   Kuni külastaja pole nõustunud, on analüütika küpsised keelatud (Google Consent Mode).
+   Valik jääb külastaja brauserisse (localStorage: pilveaim-kupsised = jah / ei). */
+(function(){
+  if (window.__pilveaimGtm) return; window.__pilveaimGtm = true;
+  var KEY = 'pilveaim-kupsised', v = null;
+  try { v = localStorage.getItem(KEY); } catch (e) {}
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ window.dataLayer.push(arguments); }
+  gtag('consent', 'default', {
+    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+    analytics_storage: v === 'jah' ? 'granted' : 'denied'
+  });
+  window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-NSRPCNJS';
+  document.head.appendChild(s);
+  if (v) return;
+  function banner(){
+    var b = document.createElement('div');
+    b.className = 'kupsiseriba';
+    b.setAttribute('role', 'region');
+    b.setAttribute('aria-label', 'Küpsiste nõusolek');
+    b.style.cssText = 'position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:560px;margin:0 auto;background:#fff;color:#2a2440;border:1px solid var(--line,#eadfe6);border-radius:16px;box-shadow:0 8px 28px rgba(55,39,112,.18);padding:14px 16px;font:15px/1.5 "DM Sans",system-ui,sans-serif;z-index:9999';
+    var btn = 'border-radius:999px;padding:9px 16px;min-height:44px;font:inherit;font-weight:600;cursor:pointer;';
+    b.innerHTML = '<p style="margin:0 0 10px">Kasutan Google Analyticsit, et näha, mitu inimest lehte loeb. Küpsised lähevad kasutusse ainult sinu nõusolekul.</p>' +
+      '<button type="button" data-v="jah" style="' + btn + 'background:var(--violet,#3b2f6b);color:#fff;border:0">Nõustun</button> ' +
+      '<button type="button" data-v="ei" style="' + btn + 'background:none;color:var(--violet,#3b2f6b);border:1px solid var(--line,#ddd);margin-left:6px">Ei, aitäh</button>';
+    b.addEventListener('click', function(e){
+      var t = e.target.closest && e.target.closest('button[data-v]');
+      if (!t) return;
+      var jah = t.getAttribute('data-v') === 'jah';
+      try { localStorage.setItem(KEY, jah ? 'jah' : 'ei'); } catch (err) {}
+      if (jah) gtag('consent', 'update', { analytics_storage: 'granted' });
+      b.parentNode.removeChild(b);
+    });
+    document.body.appendChild(b);
+  }
+  if (document.body) banner(); else document.addEventListener('DOMContentLoaded', banner);
+})();
