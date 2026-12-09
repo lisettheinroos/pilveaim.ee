@@ -29,7 +29,7 @@
           '<textarea id="fb-good" rows="3" maxlength="800"></textarea>'+
           '<label for="fb-miss">Mis jäi puudu? <small>(valikuline)</small></label>'+
           '<textarea id="fb-miss" rows="3" maxlength="800"></textarea>'+
-          '<p class="fb-priv">'+(ENDPOINT?'Ma ei küsi sinu nime ega e-posti.':'Kiri läheb sinu e-posti rakendusest, seega näen ainult sinu e-posti aadressi.')+'</p>'+
+          '<p class="fb-priv">'+(ENDPOINT?'Ma ei küsi sinu nime ega e-posti.':'Tagasiside läheb sinu e-postist, nii et näen ainult sinu e-posti aadressi.')+'</p>'+
           '<button type="submit" class="fb-send">Saada tagasiside</button>'+
         '</div>'+
         '<p class="fb-status" role="status" aria-live="polite"></p>'+
