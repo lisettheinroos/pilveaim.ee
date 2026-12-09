@@ -39,7 +39,18 @@
 
   var form=sec.querySelector('form'),more=sec.querySelector('.fb-more'),st=sec.querySelector('.fb-status');
   var radios=[].slice.call(form.querySelectorAll('input[name=fb-v]'));
+  /* anonüümne loendus: esimene valik (jah/osaliselt/ei) lehe kohta läheb GoatCounterisse, ilma küpsiste ja tekstita */
+  var gcSent=false;
+  function gcCount(v){
+    if(gcSent)return;gcSent=true;
+    try{
+      var slug=location.pathname.replace(/^\/+|\/+$/g,'').replace(/\.html$/,'').replace(/(^|\/)index$/,'').replace(/\//g,'-')||'esileht';
+      var a={'Jah':'jah','Osaliselt':'osaliselt','Ei':'ei'}[v]||'muu';
+      new Image().src='https://pilveaim.goatcounter.com/count?p='+encodeURIComponent('kasulik-'+slug+'-'+a)+'&t='+encodeURIComponent('Kasulik: '+a+' ('+slug+')')+'&e=true&rnd='+Math.random();
+    }catch(e){}
+  }
   radios.forEach(function(r){r.addEventListener('change',function(){
+    gcCount(r.value);
     more.hidden=false;st.textContent='';
     var g=document.getElementById('fb-good'),m=document.getElementById('fb-miss');
     if(r.value==='Ei'&&!m.value)m.placeholder='Mida sa otsisid, aga ei leidnud?';
