@@ -37,7 +37,7 @@ var GC='pilveaim'; /* GoatCounteri konto nimi: sama mis kiirkontrolli lehel */
 var T=[['baastase','Baastase'],['kasutaja','Kasutaja'],['edasijoudnu','Edasijõudnu'],['ekspert','Ekspert']];
 var rows=document.getElementById('st-rows'),msg=document.getElementById('st-msg');
 function get(slug){
-  return fetch('https://'+GC+'.goatcounter.com/counter/'+encodeURIComponent('/tase-'+slug)+'.json')
+  return fetch('https://'+GC+'.goatcounter.com/counter/'+encodeURIComponent('tase-'+slug)+'.json')
     .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
     .then(function(j){return parseInt(String(j.count).replace(/\D/g,''),10)||0})
     .catch(function(){return 0});
