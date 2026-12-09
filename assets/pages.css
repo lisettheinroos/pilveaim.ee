@@ -176,3 +176,21 @@ main.solo.pg-prose{max-width:680px;margin:0 auto;padding:8px 24px 8px;display:bl
 .pg-prose .pg-rule::before{margin-bottom:16px}
 .pg-prose .pg-rule span{line-height:1.4;max-width:none}
 @media (max-width:560px){.pg-prose .pg-rule{padding:34px 20px 36px}.pg-prose .pg-rule span{font-size:23px}}
+
+/* põhireegel: kerimisel süttivad sõnad jäävad ritta (üldine .pg-rule span reegel tegi igast sõnast oma rea) */
+.pg-rule .hm-words .w{display:inline;max-width:none;margin:0;font:inherit;letter-spacing:inherit}
+
+/* Minust: kontakti kaart (e-kiri nupuna, aadressi kopeerimine) */
+.pg-mail{margin:28px 0 8px;padding:24px 22px 26px;border-radius:22px;background:#fff;border:1px solid #EAD3DA;box-shadow:0 14px 30px -24px rgba(89,38,59,.45);text-align:center}
+.pg-prose .pg-mail-t{margin:0 0 16px;font-family:var(--serif,"Fraunces",Georgia,serif);font-size:clamp(20px,3vw,24px);line-height:1.3;color:#59263B}
+.pg-mail-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.pg-prose a.pg-mail-a{display:inline-flex;align-items:center;gap:10px;min-height:48px;max-width:100%;padding:10px 22px;border-radius:999px;background:var(--violet,#59263B);color:#fff;text-decoration:none;font-weight:700;font-size:16px;box-shadow:0 10px 22px -16px rgba(89,38,59,.6);transition:transform .2s,box-shadow .2s}
+.pg-mail-a span{overflow-wrap:anywhere}
+.pg-mail-a svg{flex:none;transition:transform .3s}
+.pg-prose a.pg-mail-a:hover{transform:translateY(-2px);box-shadow:0 16px 28px -14px rgba(89,38,59,.7)}
+.pg-mail-a:hover svg{transform:rotate(-10deg) scale(1.12)}
+.pg-mail-copy{min-height:48px;padding:10px 18px;border-radius:999px;border:1px solid #EAD3DA;background:#FBEFF2;color:#59263B;font:inherit;font-weight:600;font-size:15px;cursor:pointer;transition:background .2s}
+.pg-mail-copy:hover{background:#F6E1E8}
+.pg-mail-copy.ok{background:#E3F2E8;border-color:#BFE0CB;color:#2f6b47}
+.pg-mail a:focus-visible,.pg-mail-copy:focus-visible{outline:2px solid #A0506C;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.pg-mail-a,.pg-mail-a svg,.pg-mail-copy{transition:none}.pg-prose a.pg-mail-a:hover,.pg-mail-a:hover svg{transform:none}}
