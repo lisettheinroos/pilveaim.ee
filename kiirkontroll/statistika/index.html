@@ -25,6 +25,7 @@
 .st-tbl th:first-child,.st-tbl td:first-child{text-align:left;white-space:normal}
 .st-tbl th{font-size:13px;font-weight:600;color:var(--muted)}
 .st-tbl td.z{color:var(--muted)}
+.st-sub{margin-top:10px;font-size:15px;color:var(--violet)}
 @media (max-width:520px){.st-row{grid-template-columns:1fr 70px}.st-bar{grid-column:1/-1;order:3}}
 @media (prefers-reduced-motion:reduce){.st-bar i{transition:none}}
 </style>
@@ -36,11 +37,22 @@
   <div class="st-total"><b id="st-n">…</b><span>korda tehtud kokku</span></div>
   <div class="st-rows" id="st-rows"></div>
   <p class="st-msg" id="st-msg" role="status"></p>
+  <p class="st-sub" id="st-start"></p>
   <h2 class="st-h2">Kas see oli kasulik?</h2>
   <p class="small">Loeb, mida inimesed lehe lõpus esimesena valisid. Anonüümne ja ilma küpsisteta. Vabateksti vastused tulevad endiselt e-kirjaga.</p>
   <div class="st-total"><b id="ks-n">…</b><span>vastust kokku</span></div>
   <div class="st-rows" id="ks-rows"></div>
   <div class="st-tblw"><table class="st-tbl"><thead><tr><th>Leht</th><th>Jah</th><th>Osaliselt</th><th>Ei</th></tr></thead><tbody id="ks-body"></tbody></table></div>
+  <h2 class="st-h2">Lehtede külastused</h2>
+  <p class="small">Kõik külastused, ilma küpsisteta. Loendamine algas 09.12.2026.</p>
+  <div class="st-total"><b id="pv-n">…</b><span>külastust kokku</span></div>
+  <div class="st-tblw"><table class="st-tbl"><thead><tr><th>Leht</th><th>Külastusi</th></tr></thead><tbody id="pv-body"></tbody></table></div>
+  <h2 class="st-h2">Instagrami lühiaadressid</h2>
+  <p class="small">Mitu korda on lehele tuldud lühiaadressi kaudu, näiteks pilveaim.ee/promptid.</p>
+  <div class="st-tblw"><table class="st-tbl"><thead><tr><th>Aadress</th><th>Kordi</th></tr></thead><tbody id="ly-body"></tbody></table></div>
+  <h2 class="st-h2">Promptide kopeerimine</h2>
+  <p class="small">Iga prompti kopeerimine on GoatCounteris eraldi real, nimega „kopeeri-…“.</p>
+  <p class="small"><a href="https://pilveaim.goatcounter.com/?filter=kopeeri" target="_blank" rel="noopener">Vaata kopeerimisi GoatCounteris →</a></p>
   <p class="small" style="margin-top:18px"><a href="../">← Tagasi kiirkontrolli</a></p>
 </main>
 <script>
@@ -101,6 +113,29 @@ Promise.all([next(),next(),next(),next()]).then(function(){
       x[1].forEach(function(n){var t=document.createElement('td');t.textContent=n;if(!n)t.className='z';tr.appendChild(t)});
       body.appendChild(tr);
     });
+});
+})();
+/* Külastused, lühiaadressid ja kiirkontrolli alustajad (feedback.js) */
+(function(){
+var GC='pilveaim';
+function get(p){
+  return fetch('https://'+GC+'.goatcounter.com/counter/'+encodeURIComponent(p)+'.json')
+    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+    .then(function(j){return parseInt(String(j.count).replace(/\D/g,''),10)||0})
+    .catch(function(){return 0});
+}
+function pool(list,n){var res={},i=0;function next(){if(i>=list.length)return Promise.resolve();var p=list[i++];return get(p).then(function(c){res[p]=c;return next()})}var w=[];for(var k=0;k<n;k++)w.push(next());return Promise.all(w).then(function(){return res})}
+function rows(id,data){var body=document.getElementById(id);data.sort(function(a,b){return b[1]-a[1]}).forEach(function(x){var tr=document.createElement('tr'),a=document.createElement('td'),c=document.createElement('td');a.textContent=x[0];c.textContent=x[1];if(!x[1])c.className='z';tr.appendChild(a);tr.appendChild(c);body.appendChild(tr)})}
+var LEHED=[['/','Esileht'],['/juhend/','Juhendi sisukord'],['/juhend/pohitoed/','AI põhitõed'],['/juhend/igapaev/','AI igapäevatöös'],['/juhend/automatiseeri/','Automatiseerimine'],['/seadistamine/','Seadistamine'],['/seadistamine/paketid/','Paketid'],['/seadistamine/vordlus/','Claude vs ChatGPT'],['/kiirkontroll/','Kiirkontroll'],['/hakid.html','AI-häkid'],['/edulood.html','AI-ideed'],['/valgusfoor.html','Andmete valgusfoor'],['/minust/','Minust']];
+var LY=['alusta','turvalisus','promptid','kontroll','automatiseeri','skillid','hakid','ideed','valgusfoor'];
+var paths=LEHED.map(function(l){return l[0]}).concat(LY.map(function(s){return 'lyhiaadress-'+s})).concat(['kiirkontroll-alustas','tase-baastase','tase-kasutaja','tase-edasijoudnu','tase-ekspert']);
+pool(paths,4).then(function(r){
+  var sum=LEHED.reduce(function(a,l){return a+(r[l[0]]||0)},0);
+  document.getElementById('pv-n').textContent=sum;
+  rows('pv-body',LEHED.map(function(l){return [l[1],r[l[0]]||0]}));
+  rows('ly-body',LY.map(function(s){return ['/'+s,r['lyhiaadress-'+s]||0]}));
+  var st=r['kiirkontroll-alustas']||0,fin=(r['tase-baastase']||0)+(r['tase-kasutaja']||0)+(r['tase-edasijoudnu']||0)+(r['tase-ekspert']||0);
+  document.getElementById('st-start').textContent='Alustas '+st+(st?', lõpetas '+Math.min(100,Math.round(fin/st*100))+'%':'')+'. Alustajate loendamine algas 09.12.2026.';
 });
 })();
 </script>
