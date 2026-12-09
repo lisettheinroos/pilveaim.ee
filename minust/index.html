@@ -104,7 +104,24 @@
   <p>PilveAImi lõin selleks, et jagada seda, mis mul endal päriselt töötab. Siit leiad lihtsad juhised ja näited, mida saad kohe ise proovida. Tehnilisi teadmisi ega varasemat kogemust pole vaja.</p>
   <p class="pg-rule"><span class="hm-words">AI teeb mustandi, sina kontrollid ja otsustad. See reegel kehtib alati.</span></p>
   <p class="small">Jagan oma kogemusi, mitte professionaalset nõu. Uued nipid ja avastused jõuavad esmalt Instagrami <a href="https://www.instagram.com/pilveaim/" target="_blank" rel="noopener">@pilveaim</a>.</p>
-  <p class="small">On küsimus või mõte? Kirjuta mulle <a href="mailto:pilveaim@gmail.com">pilveaim@gmail.com</a>.</p>
+  <div class="pg-mail">
+    <p class="pg-mail-t">Kui sul on mõni mõte või küsimus, siis kirjuta mulle julgelt.</p>
+    <div class="pg-mail-row">
+      <a class="pg-mail-a" href="mailto:pilveaim@gmail.com"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span>pilveaim@gmail.com</span></a>
+      <button type="button" class="pg-mail-copy" data-copy="pilveaim@gmail.com">Kopeeri aadress</button>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var b=document.querySelector('.pg-mail-copy');if(!b)return;
+    b.addEventListener('click',function(){
+      var a=b.getAttribute('data-copy');
+      function ok(){b.textContent='Kopeeritud!';b.classList.add('ok');setTimeout(function(){b.textContent='Kopeeri aadress';b.classList.remove('ok');},2000);}
+      function vana(){var t=document.createElement('textarea');t.value=a;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');ok();}catch(e){}document.body.removeChild(t);}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(a).then(ok,vana);}else{vana();}
+    });
+  })();
+  </script>
 </section>
 <p class="pg-cta"><a class="btn btn-lg" href="../juhend/"><small>Valmis proovima?</small><b>Vaata sisukorda →</b></a></p>
 </main>
