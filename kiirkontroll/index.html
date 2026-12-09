@@ -105,7 +105,7 @@
     <p class="pg-tag">AI-kiirkontroll</p>
     <h1 id="bm-h">Minu AI-<span class="pg-kw">tase</span></h1>
     <p class="pg-lead">Vasta kuuele küsimusele ja leia endale sobiv järgmine samm.</p>
-    <p class="pg-note">Vali igas küsimuses vastus, mis kirjeldab kõige paremini sinu tänast AI-kasutust. Mõni asi võib sul juba hästi välja tulla ja mõnda alles katsetad. Sinu vastused jäävad sinu brauserisse.</p>
+    <p class="pg-note">Vali igas küsimuses vastus, mis kirjeldab kõige paremini sinu tänast AI-kasutust. Mõni asi võib sul juba hästi välja tulla ja mõnda alles katsetad. Sinu vastused jäävad sinu brauserisse. Statistika jaoks loeme anonüümselt kokku ainult tulemuse taseme, näiteks „Kasutaja“. Vastuseid ega isikuandmeid ei salvestata.</p>
   </div></div>
 </header>
 <main id="main" class="solo">
@@ -327,6 +327,8 @@ form.addEventListener('submit',function(e){
   [].forEach.call($('bm-steps').children,function(li,k){li.classList.toggle('on',k===L0.s-1)});
   [].forEach.call($('bm-scale').children,function(sp,k){sp.classList.toggle('on',k===lv)});
   res.hidden=false;
+  /* anonüümne statistika: saadetakse ainult tulemuse tase (GoatCounter, ilma küpsiste ja vastusteta) */
+  try{var GC='pilveaim';new Image().src='https://'+GC+'.goatcounter.com/count?p='+encodeURIComponent('/tase-'+['baastase','kasutaja','edasijoudnu','ekspert'][lv])+'&t='+encodeURIComponent('Tase: '+L0.n)+'&e=true&rnd='+Math.random()}catch(e){}
   /* nõel: tsoon vastab alati tasemele; kui samm 1 tuleb kontrolli tõttu, on nõel baastaseme keskel */
   /* keskmine teisendatakse näidikule nii, et taseme piirid 0,5 / 1,5 / 2,5 langevad tsoonide piiridele 0,75 / 1,5 / 2,25 */
   var P=[[0,0],[0.5,0.75],[1.5,1.5],[2.5,2.25],[3,3]],m=Math.min(avg,3),pos=0.375;
