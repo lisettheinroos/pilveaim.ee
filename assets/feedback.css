@@ -27,3 +27,10 @@
 .fb-status a{color:#59263B;font-weight:700}
 @media (max-width:560px){.fb{margin-top:36px;padding:0 12px}.fb-in{padding:22px 18px 20px}.fb-opts span{padding:0 16px}.fb-send{justify-self:stretch}}
 @media (prefers-reduced-motion:reduce){.fb-opts span,.fb-send{transition:none}}
+
+/* kiire vastus: valik loetakse kohe, kirjutamine on valikuline */
+.fb-thanks{margin:0;font-size:16px;font-weight:700;color:#2f6b47}
+.fb-thanks[hidden],.fb-add[hidden]{display:none}
+.fb-add{justify-self:start;min-height:44px;padding:6px 0;background:none;border:0;color:#59263B;font:inherit;font-size:15.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.fb-add:hover{color:#A0506C}
+.fb-add:focus-visible{outline:3px solid #A0506C;outline-offset:2px;border-radius:6px}
