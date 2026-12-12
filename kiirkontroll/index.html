@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Minu AI-tase: AI-kiirkontroll · PilveAIm</title>
-<meta name="description" content="AI-oskuste enesehindamine: vasta kuuele küsimusele ja vaata, kust AI kasutamisel alustada.">
+<meta name="description" content="Vasta kuuele küsimusele ja vaata, millisest PilveAImi sammust AI kasutamisel alustada. See ei ole oskuste test.">
 <meta name="author" content="Lisett Heinroos">
 <link rel="canonical" href="https://pilveaim.ee/kiirkontroll/">
 <meta property="og:type" content="website">
@@ -44,6 +44,10 @@
 .bm-opt input:checked+label::before{background:var(--violet);border-color:var(--violet)}
 .bm-opt input:focus-visible+label{outline:3px solid var(--lav);outline-offset:2px}
 .bm-q[hidden]{display:none}
+.bm-hint{clear:both;margin:-4px 0 12px;color:var(--muted)}
+.bm-next{margin-top:14px;cursor:pointer;font:inherit;font-weight:700}
+.bm-next[disabled]{opacity:.45;cursor:not-allowed}
+.bm-opt input[type=checkbox]+label::before{border-radius:5px}
 .bm-q.in{animation:bm-in .35s cubic-bezier(.2,.7,.2,1)}
 .bm-q:focus{outline:none}
 .bm-back{background:none;border:0;font:inherit;font-weight:700;color:var(--violet);cursor:pointer;padding:6px 2px;text-underline-offset:3px;text-decoration:underline}
@@ -53,6 +57,7 @@
 .bm-go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
 .bm-go .btn{cursor:pointer;font:inherit;font-weight:700}
 .bm-go .btn[disabled]{opacity:.45;cursor:not-allowed}
+.bm-go .btn[hidden]{display:none}
 .bm-count{font-size:15px;color:var(--muted)}
 .bm-res{border-radius:22px;background:#FBEFF2;border:1px solid var(--line);padding:26px 22px;display:grid;gap:18px}
 .bm-res[hidden]{display:none}
@@ -105,7 +110,8 @@
     <p class="pg-tag">AI-kiirkontroll</p>
     <h1 id="bm-h">Minu AI-<span class="pg-kw">tase</span></h1>
     <p class="pg-lead">Vasta kuuele küsimusele ja leia endale sobiv järgmine samm.</p>
-    <p class="pg-note">Vali igas küsimuses vastus, mis kirjeldab kõige paremini sinu tänast AI-kasutust. Mõni asi võib sul juba hästi välja tulla ja mõnda alles katsetad. Sinu vastused jäävad sinu brauserisse. Statistika jaoks loeme anonüümselt kokku ainult tulemuse taseme, näiteks „Kasutaja“. Vastuseid ega isikuandmeid ei salvestata.</p>
+    <p class="pg-note">Vali vastused, mis kirjeldavad kõige paremini sinu tänast AI-kasutust. Enamikus küsimustes võid märkida mitu vastust. Mõni asi võib sul juba hästi välja tulla ja mõnda alles katsetad. Sinu vastused jäävad sinu brauserisse. Statistika jaoks loeme anonüümselt kokku ainult tulemuse taseme, näiteks „Kasutaja“. Vastuseid ega isikuandmeid ei salvestata.</p>
+    <p class="pg-note"><b>Mis see on ja mis ei ole:</b> see ei ole teaduslik test ega üldine AI-oskuste mõõdik. Kiirkontroll on seotud minu enda PilveAImi juhendi kolme sammuga ja aitab sul valida, millisest sammust alustada.</p>
   </div></div>
 </header>
 <main id="main" class="solo">
@@ -162,7 +168,7 @@
     <p class="small bm-src">Tasemete kirjeldused põhinevad Tallinna Ülikooli Digitehnoloogiate instituudi kompetentsimudeli näidisel. Küsimused ja nõuanded on minu enda.</p>
   </section>
 
-  <p class="small">Kiirkontroll on üldine suunaviit, mitte hinnang sinu oskustele. Jagan oma kogemust, see ei ole professionaalne nõu.</p>
+  <p class="small">Kiirkontroll on mõeldud PilveAImi sammude suunaviidaks, mitte hinnanguks sinu oskustele ega üldiseks AI-taseme mõõdikuks. Jagan oma kogemust, see ei ole professionaalne nõu.</p>
 </main>
 <footer class="site-foot">
   <div class="sf-in">
@@ -183,34 +189,37 @@
 /* Iga vastuse väärtus näitab taset: 0 baastase, 1 kasutaja, 2 edasijõudnu, 3 ekspert.
    lvl:false = küsimus on profiilis, aga ei mõjuta taset. gate = see vastus jätab tulemuseks sammu 1. */
 var Q=[
- {k:'Kui tihti',t:'Kui tihti sa AI-d kasutad?',lvl:false,fixed:true,o:[
+ {k:'Kui tihti',t:'Kui tihti sa AI-d kasutad?',h:'See küsimus näitab ainult sagedust ja ei mõjuta sinu taset.',lvl:false,fixed:true,o:[
   ['Ma pole AI-d veel kasutanud või olen seda vaid paar korda proovinud.',0],
   ['Kasutan AI-d aeg-ajalt, kui mul tekib mõni küsimus.',0],
   ['Kasutan AI-d mitu korda nädalas.',1],
   ['Kasutan AI-d iga päev.',2]]},
- {k:'Milleks kasutad',t:'Milleks sa AI-d kasutad?',o:[
+ {k:'Milleks kasutad',t:'Milleks sa AI-d kasutad?',m:true,o:[
   ['Küsin AI-lt infot, nagu kasutaksin otsingumootorit.',0],
   ['Kasutan AI-d, et kirjutada e-kirju, muid tekste või kokkuvõtteid.',1],
+  ['Kasutan AI-d tabelite, andmete või dokumentide analüüsimiseks.',2],
   ['Kasutan AI-d suurema ülesande juures algusest lõpuni, näiteks aruande või esitluse tegemisel.',2],
   ['Loon AI abil oma rakendusi või tööriistu.',3]]},
- {k:'Kuidas küsid',t:'Kuidas sa AI-le ülesannet kirjeldad?',o:[
-  ['Kirjutan lühikese küsimuse ja kasutan esimest vastust.',0],
-  ['Selgitan, mida vajan ja kellele tulemus on mõeldud. Vajadusel palun vastust kohendada.',1],
+ {k:'Kuidas küsid',t:'Kuidas sa AI-le ülesannet kirjeldad?',m:true,o:[
+  ['Kirjutan lühikese küsimuse ja kasutan tavaliselt esimest vastust.',0],
+  ['Selgitan, mida vajan ja kellele tulemus on mõeldud. Vajadusel palun AI-l vastust kohendada.',1],
   ['Annan AI-le näite, millist tulemust ootan.',2],
   ['Proovin sama ülesannet mitmel viisil või eri tööriistadega ja valin sobivaima vastuse.',3]]},
- {k:'Kontroll',t:'Mida teed, et AI-d kasutades andmeid kaitsta ja vastuseid kontrollida?',o:[
+ {k:'Kontroll',t:'Mida teed, et AI-d kasutades andmeid kaitsta ja vastuseid kontrollida?',m:true,ex:0,o:[
   ['Ma pole sellele veel teadlikult tähelepanu pööranud.',0],
-  ['Hoian isiku- ja ettevõtte andmed vestlusest väljas ning loen vastuse läbi.',1],
+  ['Hoian isiku- ja ettevõtte andmed vestlusest väljas.',1],
+  ['Loen AI vastuse enne kasutamist alati läbi.',1],
   ['Kontrollin olulisi fakte allikast ja otsustan ise, kas vastust saab kasutada.',2],
-  ['Lisaks andmete kaitsele ja faktide kontrollile mõtlen läbi, mis võib valesti minna ja keda see mõjutab.',3]],gate:0},
- {k:'Korduvad asjad',t:'Kuidas kasutad AI-d, kui sama ülesanne tuleb uuesti ette?',o:[
+  ['Mõtlen läbi, mis võib valesti minna ja keda see mõjutab.',3]],gate:0},
+ {k:'Korduvad asjad',t:'Kuidas kasutad AI-d, kui sama ülesanne tuleb uuesti ette?',m:true,ex:0,o:[
   ['Kirjutan iga kord uue palve.',0],
   ['Kopeerin varasema palve ja kasutan seda uuesti.',1],
   ['Kasutan valmis malli või juhist, mille olen korduvaks kasutamiseks ette valmistanud.',2],
-  ['Osa tööst toimub automaatselt, näiteks ajastatud ülesande või otsetee abil.',3]]},
- {k:'Skillid ja agendid',t:'Kas oled kasutanud AI-skille või agente?',h:'Skill annab AI-le kindla ülesande jaoks juhised. Agent saab ülesande täitmiseks ise mitu sammu teha.',o:[
+  ['Osa tööst toimub automaatselt, näiteks ajastatud ülesande abil.',3]]},
+ {k:'Skillid ja agendid',t:'Kas oled kasutanud AI-skille või agente?',h:'Skill annab AI-le kindla ülesande jaoks juhised. Agent saab ülesande täitmiseks ise mitu sammu teha.',m:true,ex:0,o:[
   ['Ma pole neist veel kuulnud või pole neid proovinud.',0],
   ['Olen kasutanud kellegi teise loodud skilli või agenti.',1],
+  ['Kasutan projekte, Custom GPT-sid või muid seadistusi, kuhu olen ise juhised kirjutanud.',1],
   ['Olen ise loonud skilli, mille juhiseid AI saab vajadusel kasutada.',2],
   ['Olen ise loonud AI-agendi või töövoo, mis teeb ülesande minu eest ära.',3]]}
 ];
@@ -230,7 +239,7 @@ var L=[
   t:'Vali üks asi, mida teed iga nädal samamoodi. Lase sel osaliselt ise käia, näiteks oma skilli või ajastatud ülesandega.',
   c:[['../juhend/automatiseeri/','Jätka siit →','Samm 3: Tahan vähem käsitsi tööd teha']]},
  {n:'Ekspert',s:3,
-  d:'Lahendad keerukaid probleeme ja lood uusi tööviise. Katsetad lahendusi, hindad nende mõju ja riske ning lood juhendeid ja malle, mida saavad kasutada ka teised.',
+  d:'Lahendad keerukaid probleeme ja töötad välja uusi tööviise. Katsetad lahendusi, hindad nende mõju ja riske ning koostad juhendeid ja malle, mida saavad kasutada ka teised.',
   t:'Aita kedagi, kes on alles sammul 1. Õpetades näed kõige paremini, mida su lahendus veel vajab.',
   c:[['../juhend/automatiseeri/','Jätka siit →','Samm 3: Tahan vähem käsitsi tööd teha'],['../hakid.html','Otsi ideid AI-häkkidest →']]}
 ];
@@ -243,17 +252,21 @@ function build(){
   Q.forEach(function(q,i){
     var fs=document.createElement('fieldset');fs.className='bm-q';
     var lg=document.createElement('legend');lg.innerHTML='<b>'+(i+1)+'</b>';lg.appendChild(document.createTextNode(q.t));fs.appendChild(lg);
-    if(q.h){var hp=document.createElement('p');hp.className='small bm-hint';hp.textContent=q.h;fs.appendChild(hp)}
+    var ht=(q.h||'')+(q.m?(q.h?' ':'')+'Märgi kõik, mis sobivad.':'');
+    if(ht){var hp=document.createElement('p');hp.className='small bm-hint';hp.textContent=ht;fs.appendChild(hp)}
     var box=document.createElement('div');box.className='bm-opts';
-    /* vastuste järjekord on iga kord erinev, et "parim" vastus ei paistaks asukoha järgi välja; sageduse skaala jääb kindlasse järjekorda */
-    (q.fixed?q.o.map(function(o,j){return j}):shuffle(q.o.map(function(o,j){return j}))).forEach(function(j){
+    /* vastused on alati samas järjekorras, lihtsamast keerulisemani, et neid oleks kerge kõrvutada */
+    q.o.map(function(o,j){return j}).forEach(function(j){
       var w=document.createElement('div');w.className='bm-opt';
       var id='q'+i+'o'+j,inp=document.createElement('input');
-      inp.type='radio';inp.name='q'+i;inp.id=id;inp.value=j;
+      inp.type=q.m?'checkbox':'radio';inp.name='q'+i;inp.id=id;inp.value=j;
       var lb=document.createElement('label');lb.htmlFor=id;lb.textContent=q.o[j][0];
       w.appendChild(inp);w.appendChild(lb);box.appendChild(w);
     });
-    fs.appendChild(box);qs.appendChild(fs);
+    fs.appendChild(box);
+    /* mitme vastusega küsimusel ei lähe leht ise edasi: vastaja vajutab "Edasi" */
+    if(q.m&&i<Q.length-1){var nx=document.createElement('button');nx.type='button';nx.className='btn bm-next';nx.disabled=true;nx.innerHTML='<b>Edasi →</b>';nx.addEventListener('click',function(){step(i+1,true)});fs.appendChild(nx)}
+    qs.appendChild(fs);
   });
   sub.disabled=true;cnt.textContent='0 / '+Q.length+' vastatud';
   step(0,false);
@@ -269,37 +282,44 @@ function step(i,focus){
     if(k===i){void fs.offsetWidth;fs.classList.add('in');if(focus){fs.tabIndex=-1;fs.focus({preventScroll:true})}}
   });
   back.hidden=i===0;
+  /* "Vaata tulemust" ilmub alles viimases küsimuses, et ekraanil poleks korraga kaht nuppu */
+  sub.hidden=i<Q.length-1;
+  form.dispatchEvent(new Event('change'));
 }
 back.addEventListener('click',function(){clearTimeout(adv);if(cur>0)step(cur-1,true)});
-qs.addEventListener('change',function(){
+qs.addEventListener('change',function(e){
   clearTimeout(adv);
-  if(cur<Q.length-1)adv=setTimeout(function(){step(cur+1,true)},300);
+  var t=e.target,m=/^q(\d+)$/.exec(t.name||''),qi=m?+m[1]:cur,q=Q[qi];
+  /* "pole veel" vastus välistab ülejäänud ja vastupidi */
+  if(q.m&&q.ex!==undefined&&t.checked){
+    [].forEach.call(form.querySelectorAll('input[name=q'+qi+']'),function(x){
+      if(x!==t&&((+t.value===q.ex)||(+x.value===q.ex)))x.checked=false;
+    });
+  }
+  if(q.m){var nb=qs.children[qi].querySelector('.bm-next');if(nb)nb.disabled=form.querySelectorAll('input[name=q'+qi+']:checked').length===0}
+  else if(cur<Q.length-1)adv=setTimeout(function(){step(cur+1,true)},300);
 });
 build();
-function answers(){return Q.map(function(q,i){var c=form.querySelector('input[name=q'+i+']:checked');return c?+c.value:null})}
+/* iga küsimuse vastus on märgitud valikute loend (üks või mitu) või null */
+function answers(){return Q.map(function(q,i){var c=[].map.call(form.querySelectorAll('input[name=q'+i+']:checked'),function(x){return +x.value});return c.length?c:null})}
 form.addEventListener('change',function(){
   var n=answers().filter(function(x){return x!==null}).length;
-  cnt.textContent=n+' / '+Q.length+' vastatud';sub.disabled=n<Q.length;
+  cnt.textContent=n+' / '+Q.length+' vastatud'+(cur===Q.length-1&&n<Q.length?'. Märgi vähemalt üks vastus, et tulemust näha.':'');sub.disabled=n<Q.length;
 });
 form.addEventListener('submit',function(e){
   e.preventDefault();var a=answers();if(a.indexOf(null)>-1)return;
   var sum=0,n=0,gate=false,vals=[];
-  a.forEach(function(j,i){var v=Q[i].o[j][1];vals.push(v);if(Q[i].lvl!==false){sum+=v;n++}if(Q[i].gate===j)gate=true});
+  /* küsimuse tase = kõrgeima märgitud vastuse ja märgitud vastuste keskmise vahepealne:
+     üks kõrge linnuke ei tee küsimust kohe ekspertideks ja kõike ausalt märkija ei kaota palju (profiilis ümardatud);
+     samm 1 tuleb kontrollist ainult siis, kui märgitud on "pole tähelepanu pööranud" */
+  a.forEach(function(js,i){var lv_=js.map(function(j){return Q[i].o[j][1]}),v=(Math.max.apply(null,lv_)+lv_.reduce(function(s,x){return s+x},0)/lv_.length)/2;vals.push(Math.round(v));if(Q[i].lvl!==false){sum+=v;n++}if(Q[i].gate!==undefined&&js.indexOf(Q[i].gate)>-1)gate=true});
   var avg=sum/n,raw=avg<B[0]?0:avg<B[1]?1:avg<B[2]?2:3,lv=gate?0:raw,L0=L[lv];
   $('bm-kicker').textContent='sulle sobib samm '+L0.s;
   $('bm-level').textContent=L0.n;
   $('bm-desc').textContent=L0.d;
   /* segu: kui vastused jäävad kahe taseme vahele, näita mõlema osakaalu */
-  var C=[0,1,2,3],mix=$('bm-mix');mix.hidden=true;
-  var skv=vals.filter(function(v,i){return i>0&&Q[i].lvl!==false}),same=Math.max.apply(null,skv)===Math.min.apply(null,skv);
-  if(!gate&&!same&&avg>C[0]&&avg<C[3]){
-    var i=0;while(avg>=C[i+1])i++;
-    var hi=Math.round((avg-C[i])/1*10)*10,lo=100-hi;
-    if(hi>0&&lo>0){
-      var a1=[L[i+1].n,hi],a2=[L[i].n,lo];if(lv===i){var t=a1;a1=a2;a2=t}
-      mix.textContent=a1[1]+'% '+a1[0]+', '+a2[1]+'% '+a2[0];mix.hidden=false;
-    }
-  }
+  /* protsente ei näita: kuue küsimuse põhjal jätaksid need mulje teaduslikust testist */
+  $('bm-mix').hidden=true;
   var w=$('bm-warn');
   if(gate){
     w.innerHTML='<b>Miks samm 1?</b> ';
@@ -318,7 +338,7 @@ form.addEventListener('submit',function(e){
   Q.forEach(function(q,i){
     var r=document.createElement('div');r.className='bm-row'+(sk_(i)&&vals[i]===mx&&mx>mn?' top':'');
     var lab=document.createElement('span');lab.textContent=q.k;r.appendChild(lab);
-    var d=document.createElement('span');d.className='bm-dots';d.setAttribute('aria-label',q.k+': '+L[vals[i]].n);
+    var d=document.createElement('span');d.className='bm-dots';d.setAttribute('aria-label',q.k+': '+(q.lvl===false?['harva','aeg-ajalt','mitu korda nädalas','iga päev'][vals[i]]:L[vals[i]].n));
     for(var k=0;k<4;k++){var dot=document.createElement('i');if(k<=vals[i])dot.className='f';d.appendChild(dot)}
     r.appendChild(d);rows.appendChild(r);
   });
